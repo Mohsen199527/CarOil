@@ -16,6 +16,7 @@ namespace CarOil.Dialogs
             txtMaker.DataBindings.Add(nameof(txtMaker.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.Maker), true, DataSourceUpdateMode.OnPropertyChanged);
             txtModel.DataBindings.Add(nameof(txtModel.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.Model), true, DataSourceUpdateMode.OnPropertyChanged);
             txtMotor.DataBindings.Add(nameof(txtMotor.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.Motor), true, DataSourceUpdateMode.OnPropertyChanged);
+            txtRecommendedViscosity.DataBindings.Add(nameof(txtRecommendedViscosity.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.RecommendedViscosity), true, DataSourceUpdateMode.OnPropertyChanged);
         }
 
         private void InitEvent()
@@ -40,7 +41,7 @@ namespace CarOil.Dialogs
         {
             try
             {
-                await MainServices.CarViewModel.Save();
+                await MainServices.CarViewModel?.Save();
                 MainServices.CarViewModel.Clear();
                 MainServices.CarViewModel.LoadRefreshSource();
                 MainServices.MainForm?.Refresh();

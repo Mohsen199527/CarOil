@@ -2,15 +2,13 @@
 using CarOil.Logic;
 using CarOil.Shared;
 using Microsoft.VisualBasic;
-using System.Collections.ObjectModel;
-using System.Runtime.CompilerServices;
 using System.Text.Json;
 namespace CarOil.Infra.JsonServices
 {
     public class CustomerServices : IRepositoryCustomer
     {
         private readonly string _path;
-        public List<Customer> Customers { get; set; } = new List<Customer>();
+        private List<Customer> Customers { get; set; } = new List<Customer>();
 
         public CustomerServices(string Path)
         {
@@ -141,11 +139,6 @@ namespace CarOil.Infra.JsonServices
             {
                 return Customers;
             });
-            //using (StreamReader sr = new StreamReader(_path))
-            //{
-            //    var jsonString = await sr.ReadToEndAsync();
-            //    return JsonSerializer.Deserialize<ICollection<Customer>>(jsonString) ?? new Collection<Customer>();
-            //}
         }
 
         public Customer Get(Guid ID)
@@ -181,8 +174,7 @@ namespace CarOil.Infra.JsonServices
                     _cust.Pnumber = customer.Pnumber;
                     _cust.Name = customer.Name;
                     _cust.BarCode = customer.BarCode;
-                    _cust.Car = customer.Car;
-                    _cust.Oil = customer.Oil;
+                    _cust.CarDetails = customer.CarDetails;
                     var _JsonObjs = JsonSerializer.Serialize(Customers, new JsonSerializerOptions
                     {
                         WriteIndented = true,
@@ -207,8 +199,7 @@ namespace CarOil.Infra.JsonServices
                     _cust.Pnumber = customer.Pnumber;
                     _cust.Name = customer.Name;
                     _cust.BarCode = customer.BarCode;
-                    _cust.Car = customer.Car;
-                    _cust.Oil = customer.Oil;
+                    _cust.CarDetails = customer.CarDetails;
                     var _JsonObjs = JsonSerializer.Serialize(Customers, new JsonSerializerOptions
                     {
                         WriteIndented = true,
@@ -240,6 +231,21 @@ namespace CarOil.Infra.JsonServices
                 });
                 File.WriteAllText(_path, _jsonString);
             });
+        }
+
+        public async Task AddCarAsync(Guid id, CarDetail carDetail)
+        {
+            await Task.Run(() =>
+            {
+                var _customer = Customers.FirstOrDefault(_ => _.ID == id);
+                _customer?.CarDetails?.Add(carDetail);            
+            });
+        }
+
+        public void AddCar(Guid id, CarDetail carDetail)
+        {
+            var _customer = Customers.FirstOrDefault(_ => _.ID == id);
+            _customer?.CarDetails?.ToList().Add(carDetail);
         }
     }
 }

@@ -1,21 +1,22 @@
 ﻿using CarOil;
-using CarOil.Infra.JsonServices;
-using CarOil.Logic;
 using CarOil.Shared;
 using System.ComponentModel;
 
 public class CustomerViewModel : INotifyPropertyChanged
 {
-    private Guid _id ;
+    private Guid _id;
     private string? _name;
     private string? _pnumber;
     private string? _barCode;
     private Car? _car;
     private Oil? _oil;
+    private List<CarDetail>? _carDetails = new List<CarDetail>();
     private DateTime _registerDate;
     private double _currentdistance;
     private double _changein;
     private bool _filterreplace;
+    private string? _notices;
+    private string? _vin;
 
     public Guid ID
     {
@@ -96,6 +97,15 @@ public class CustomerViewModel : INotifyPropertyChanged
         }
     }
 
+    public List<CarDetail>? CarDetails
+    {
+        get { return _carDetails; }
+        set
+        {
+            _carDetails = value;
+            OnPropertyChanged(nameof(CarDetails));
+        }
+    }
 
     public DateTime RegisterDate
     {
@@ -113,7 +123,7 @@ public class CustomerViewModel : INotifyPropertyChanged
     private ICollection<Customer> _Customers = new List<Customer>();
     public ICollection<Customer> Customers
     {
-        get 
+        get
         {
             return _Customers;
         }
@@ -146,9 +156,9 @@ public class CustomerViewModel : INotifyPropertyChanged
         }
         set
         {
-            if(_currentdistance != value)
+            if (_currentdistance != value)
             {
-                _currentdistance= value;
+                _currentdistance = value;
                 CalculateNextChangeDistance();
                 OnPropertyChanged(nameof(CurrentDistance));
             }
@@ -179,10 +189,42 @@ public class CustomerViewModel : INotifyPropertyChanged
         }
         set
         {
-            if(_filterreplace != value)
+            if (_filterreplace != value)
             {
                 _filterreplace = value;
                 OnPropertyChanged(nameof(FilterReplace));
+            }
+        }
+    }
+
+    public string? Notices
+    {
+        get
+        {
+            return _notices;
+        }
+        set
+        {
+            if (_notices != value)
+            {
+                _notices = value;
+                OnPropertyChanged(nameof(Notices));
+            }
+        }
+    }
+
+    public string? VIN
+    {
+        get
+        {
+            return _vin;
+        }
+        set
+        {
+            if (_vin != value)
+            {
+                _vin = value;
+                OnPropertyChanged(nameof(VIN));
             }
         }
     }
@@ -201,13 +243,15 @@ public class CustomerViewModel : INotifyPropertyChanged
             Name = this.Name,
             Pnumber = this.Pnumber,
             BarCode = this.BarCode,
-            Car = this.Car?? new Car(),
-            Oil = this.Oil?? new Oil(),
-            RegisterDate = this.RegisterDate
-        }.IsNullName().
+            RegisterDate = this.RegisterDate,
+            CarDetails = new List<CarDetail>() { new CarDetail(car: Car, oil: Oil, vin: VIN).IsNullCar()
+                                                                                            .IsNullOil()
+                                                                                            .IsNullVIN()
+                                                                                            .GetID() }
+        }.
+        IsNullName().
         IsNullPhoneNumber().
-        IsNullCar().
-        IsNullOil().
+        HasCarDetail().
         IsNullBarcode().
         IsDuplicate(Customers).
         GenerateID(ref this._id));
@@ -226,13 +270,12 @@ public class CustomerViewModel : INotifyPropertyChanged
             Name = this.Name,
             Pnumber = this.Pnumber,
             BarCode = this.BarCode,
-            Car = this.Car,
-            Oil = this.Oil,
+            CarDetails = this.CarDetails,
             RegisterDate = this.RegisterDate
-        }.IsNullName().
+        }.
+        IsNullName().
         IsNullPhoneNumber().
-        IsNullCar().
-        IsNullOil().
+        HasCarDetail().
         IsNullBarcode().
         IsDuplicate(Customers));
     }
@@ -246,8 +289,7 @@ public class CustomerViewModel : INotifyPropertyChanged
             Name = _customer.Name;
             Pnumber = _customer.Pnumber;
             BarCode = _customer.BarCode;
-            Car = _customer.Car;
-            Oil = _customer.Oil;
+            CarDetails = _customer.CarDetails;
             RegisterDate = _customer.RegisterDate;
         }
     }
@@ -259,7 +301,10 @@ public class CustomerViewModel : INotifyPropertyChanged
 
     public async void LoadCustomers()
     {
-        Customers = await MainServices.CustomerServices.GetAllAsync();
+        if (MainServices.CustomerServices is not null)
+        {
+            Customers = await MainServices.CustomerServices.GetAllAsync();
+        }
     }
 
     public void Clear()
@@ -268,15 +313,17 @@ public class CustomerViewModel : INotifyPropertyChanged
         Name = string.Empty;
         Pnumber = string.Empty;
         BarCode = string.Empty;
-        Car = new Car();
-        Oil = new Oil();
+        CarDetails = new List<CarDetail>();
         CurrentDistance = 0;
         NextChange = 0;
     }
 
     public void CustomerGuidness(object Customer)
     {
-        Guidnesses = MainServices.GuidnessServices.CustomerGuidness(((Customer)Customer).ID);
+        if (MainServices.GuidnessServices is not null)
+        {
+            Guidnesses = MainServices.GuidnessServices.CustomerGuidness(((Customer)Customer).ID);
+        }
     }
 
     public void GenerateBarCode()
@@ -289,36 +336,42 @@ public class CustomerViewModel : INotifyPropertyChanged
     {
         if (CurrentDistance > 0 && NextChange > 0)
         {
-        return MainServices.GuidnessServices.AddAsync(new Guidness()
-        {
-            Customer = new Customer()
+            if (MainServices.GuidnessServices is not null)
             {
-                ID = this.ID,
-                Name = this.Name,
-                Pnumber = this.Pnumber,
-                BarCode = this.BarCode,
-                Car = this.Car,
-                Oil = this.Oil,
-                RegisterDate = this.RegisterDate
-            },
-            CurrentDistance = this.CurrentDistance,
-            NextChange = this.NextChange,
-            FilterReplace = this.FilterReplace,
-            BarCode = ReturnGeneratingBarCode()
-        });
+                return MainServices.GuidnessServices.AddAsync(new Guidness()
+                {
+                    Customer = new Customer()
+                    {
+                        ID = this.ID,
+                        Name = this.Name,
+                        Pnumber = this.Pnumber,
+                        BarCode = this.BarCode,
+                        CarDetails = new List<CarDetail>() { new CarDetail(car: Car, oil: Oil, vin: VIN).IsNullCar()
+                                                                                                        .IsNullOil()
+                                                                                                        .IsNullVIN()
+                                                                                                        .GetID() },
+                        RegisterDate = this.RegisterDate
+                    },
+                    Notices = Notices,
+                    Car = Car,
+                    Oil = Oil,
+                    CurrentDistance = this.CurrentDistance,
+                    NextChange = this.NextChange,
+                    FilterReplace = this.FilterReplace,                   
+                    BarCode = ReturnGeneratingBarCode()
+                });
+            }
         }
         return Task.CompletedTask;
     }
 
-    private void CalculateNextChangeDistance()
-    {
-        NextChange = CurrentDistance + (Oil != null ? Oil.Change : 0);
-    }
+    private void CalculateNextChangeDistance() => NextChange = CurrentDistance + (Oil != null ? (Oil?.Change ?? 0) : 0);
 
     private string ReturnGeneratingBarCode()
     {
         string _rndBarcode = MainServices.RandomBarCode();
         return _rndBarcode + MainServices.CalculateEAN13CheckDigit(_rndBarcode ?? "");
     }
-}
 
+}
+  

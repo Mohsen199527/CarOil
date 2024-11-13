@@ -1,8 +1,7 @@
-﻿using CarOil.Logic;
+﻿using CarOil.Infra.Validation;
+using CarOil.Logic;
 using CarOil.Shared;
 using System.Text.Json;
-using CarOil.Infra.Validation;
-using System.Collections.ObjectModel;
 
 namespace CarOil.Infra.JsonServices
 {
@@ -135,11 +134,6 @@ namespace CarOil.Infra.JsonServices
             {
                 return Cars;
             });
-            //using (StreamReader sr = new StreamReader(_path))
-            //{
-            //    var jsonString = await sr.ReadToEndAsync();
-            //    return JsonSerializer.Deserialize<ICollection<Car>>(jsonString) ?? new Collection<Car>();
-            //}
         }
 
         public Car Get(Guid ID)
@@ -176,7 +170,7 @@ namespace CarOil.Infra.JsonServices
                     _car.Maker = car.Maker;
                     _car.Model = car.Model;
                     _car.Motor = car.Motor;
-
+                    _car.RecommandedVescosity = car.RecommandedVescosity;
                     var jsonObjs = JsonSerializer.Serialize(Cars, new JsonSerializerOptions
                     {
                         WriteIndented = true,
@@ -202,6 +196,7 @@ namespace CarOil.Infra.JsonServices
                     _car.Maker = car.Maker;
                     _car.Model = car.Model;
                     _car.Motor = car.Motor;
+                    _car.RecommandedVescosity = car.RecommandedVescosity;
                     var jsonObjs = JsonSerializer.Serialize(Cars, new JsonSerializerOptions
                     {
                         WriteIndented = true,
@@ -214,12 +209,16 @@ namespace CarOil.Infra.JsonServices
 
         public void UpdateCustomers(IEnumerable<Customer> customers, Car car)
         {
-            customers
-                .Where(_ => _.Car!.ID == car.ID).ToList()
-                .ForEach(cust =>
+            foreach (var customer in customers)
+            {
+                foreach (var carDetail in customer.CarDetails)
                 {
-                    cust.Car = car;
-                });
+                    if (carDetail?.Car?.ID == car.ID)
+                    {
+                        carDetail.Car = car;
+                    } 
+                }
+            }
         }
     }
 }

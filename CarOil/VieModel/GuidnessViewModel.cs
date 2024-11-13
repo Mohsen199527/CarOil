@@ -177,7 +177,7 @@ namespace CarOil.VieModel
                 CurrentDistance = this.CurrentDistance,
                 NextChange = this.NextChange,
                 FilterReplace = this.FilterReplace,
-                Notation = this.Notation,
+                Notices = this.Notation,
                 BarCode = GenerateBarCode()
             }.IsNullCustomer().
             IsNullOil());
@@ -202,7 +202,7 @@ namespace CarOil.VieModel
                 CurrentDistance = this.CurrentDistance,
                 NextChange = this.NextChange,
                 FilterReplace = this.FilterReplace,
-                Notation = this.Notation,
+                Notices = this.Notation,
                 BarCode = this.BarCode
             }.IsNullCustomer().
             IsNullOil());
@@ -219,7 +219,7 @@ namespace CarOil.VieModel
                 CurrentDistance = _Guidness.CurrentDistance;
                 NextChange = _Guidness.NextChange;
                 FilterReplace = _Guidness.FilterReplace;
-                Notation = _Guidness.Notation??"";
+                Notation = _Guidness.Notices??"";
                 BarCode = _Guidness.BarCode??"";
             }
         }

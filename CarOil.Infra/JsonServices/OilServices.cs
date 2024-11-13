@@ -213,12 +213,20 @@ namespace CarOil.Infra.JsonServices
 
         public void UpdateCustomers(IEnumerable<Customer> customers, Oil oil)
         {
-            customers
-                .Where(_ => _.Oil!.ID == oil.ID).ToList()
-                .ForEach(cust => 
-                { 
-                    cust.Oil = oil; 
-                });
+            var _customers = customers.GetEnumerator();
+            while (_customers.MoveNext())
+            {
+                if (_customers.Current.CarDetails is not null)
+                {  
+                    foreach (var carDetail in _customers.Current.CarDetails)
+                    {
+                        if (carDetail.Oil!.ID == oil.ID)
+                        {
+                            carDetail.Oil = oil;
+                        }
+                    }
+                }
+            }
         }
     }
 }

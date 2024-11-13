@@ -19,6 +19,8 @@ namespace CarOil.Pages
             txtMakerEdit.DataBindings.Add(nameof(txtMakerEdit.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.Maker), true, DataSourceUpdateMode.OnPropertyChanged);
             txtModelEdit.DataBindings.Add(nameof(txtModelEdit.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.Model), true, DataSourceUpdateMode.OnPropertyChanged);
             txtMotorEdit.DataBindings.Add(nameof(txtMotorEdit.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.Motor), true, DataSourceUpdateMode.OnPropertyChanged);
+            txtRecommandedVescosity.DataBindings.Add(nameof(txtRecommandedVescosity.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.RecommendedViscosity), true, DataSourceUpdateMode.OnPropertyChanged);
+            txtRecommanedVesosity_edit.DataBindings.Add(nameof(txtRecommanedVesosity_edit.Text), MainServices.CarViewModel, nameof(MainServices.CarViewModel.RecommendedViscosity), true, DataSourceUpdateMode.OnPropertyChanged);
             gridControl1.DataBindings.Add(nameof(gridControl1.DataSource), MainServices.CarViewModel, nameof(MainServices.CarViewModel.Cars), true, DataSourceUpdateMode.OnPropertyChanged);
         }
 
@@ -45,7 +47,7 @@ namespace CarOil.Pages
         {
             if (gridView1.GetRow(gridView1.FocusedRowHandle) is not null)
             {
-                MainServices.CarViewModel.LoadCustomer(gridView1.GetRow(gridView1.FocusedRowHandle));
+                MainServices.CarViewModel.LoadCar(gridView1.GetRow(gridView1.FocusedRowHandle));
                 navigationFrame1.SelectedPage = EditCustomerPage;
             }
         }

@@ -14,6 +14,7 @@
             txtMaker.DataBindings.Add(nameof(txtMaker.Text), MainServices.OilViewModel, nameof(MainServices.OilViewModel.Maker), true, DataSourceUpdateMode.OnPropertyChanged);
             txtChange.DataBindings.Add(nameof(txtChange.Text), MainServices.OilViewModel, nameof(MainServices.OilViewModel.Change), true, DataSourceUpdateMode.OnPropertyChanged);
             txtVelocity.DataBindings.Add(nameof(txtVelocity.Text), MainServices.OilViewModel, nameof(MainServices.OilViewModel.Velocity), true, DataSourceUpdateMode.OnPropertyChanged);
+            txtBarcode.DataBindings.Add(nameof(txtBarcode.Text), MainServices.OilViewModel, nameof(MainServices.OilViewModel.BarCode), true, DataSourceUpdateMode.OnPropertyChanged);
         }
 
         private void InitEvent()

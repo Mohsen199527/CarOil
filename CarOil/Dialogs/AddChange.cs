@@ -1,4 +1,4 @@
-﻿using CarOil.Shared;
+﻿    using CarOil.Shared;
 using CarOil.VieModel;
 using DevExpress.XtraBars.Docking2010.Views.WindowsUI;
 
@@ -28,6 +28,9 @@ namespace CarOil.Dialogs
             txtPhoneNumber.DataBindings.Add(nameof(txtPhoneNumber.Text), viewModel, nameof(viewModel.PhoneNumber), true, DataSourceUpdateMode.OnPropertyChanged);
             txtCarName.DataBindings.Add(nameof(txtCarName.Text), viewModel, nameof(viewModel.CarName), true, DataSourceUpdateMode.OnPropertyChanged);
             txtBarCode.DataBindings.Add(nameof(txtBarCode.Text), viewModel, nameof(viewModel.BarCode), true, DataSourceUpdateMode.OnPropertyChanged);
+            slkpCars.DataBindings.Add(nameof(slkpCars.DataSource), viewModel, nameof(viewModel.CarDetails), true, DataSourceUpdateMode.OnPropertyChanged);
+            slkpCars.DataBindings.Add(nameof(slkpCars.EditValue), viewModel, nameof(viewModel.Car), true, DataSourceUpdateMode.OnPropertyChanged);
+            txtNation.DataBindings.Add(nameof(txtNation.Text), viewModel, nameof(viewModel.Notices), true, DataSourceUpdateMode.OnPropertyChanged);
         }
 
         private void InitEvent()
@@ -38,6 +41,15 @@ namespace CarOil.Dialogs
             slkpOils.EditValueChanging += SlkpOils_EditValueChanging;
             slkpOils.EditValueChanged += SlkpOils_EditValueChanged;
             slkpOils.ButtonClick += SlkpOils_ButtonClick;
+            slkpCars.ButtonClick += SlkpCars_ButtonClick;
+        }
+
+        private void SlkpCars_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            if (e.Button.Kind == DevExpress.XtraEditors.Controls.ButtonPredefines.Plus)
+            {
+                new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, new Dialogs.AddCustomerCar(viewModel.Customer!.ID) { Dock = DockStyle.Fill }).ShowDialog();
+            }
         }
 
         private void SlkpOils_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
@@ -87,7 +99,7 @@ namespace CarOil.Dialogs
             {
                 await viewModel.Save();
                 viewModel.Clear();
-                MainServices.GuidnessViewModel.LoadRefreshSource();
+                MainServices.GuidnessViewModel?.LoadRefreshSource();
                 ((DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog)this.Parent!).Close();
             }
             catch (Exception ex)

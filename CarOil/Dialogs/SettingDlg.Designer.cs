@@ -83,7 +83,7 @@
             layoutControl1.Controls.Add(txtPath);
             layoutControl1.Dock = DockStyle.Fill;
             layoutControl1.Location = new Point(0, 0);
-            layoutControl1.Margin = new Padding(2, 2, 2, 2);
+            layoutControl1.Margin = new Padding(2);
             layoutControl1.Name = "layoutControl1";
             layoutControl1.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl1.Root = Root;
@@ -95,7 +95,7 @@
             // 
             btnBackupPath.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnBackupPath.ImageOptions.SvgImage");
             btnBackupPath.Location = new Point(62, 181);
-            btnBackupPath.Margin = new Padding(2, 2, 2, 2);
+            btnBackupPath.Margin = new Padding(2);
             btnBackupPath.Name = "btnBackupPath";
             btnBackupPath.Size = new Size(78, 62);
             btnBackupPath.StyleController = layoutControl1;
@@ -105,7 +105,7 @@
             // 
             btnPath.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnPath.ImageOptions.SvgImage");
             btnPath.Location = new Point(62, 115);
-            btnPath.Margin = new Padding(2, 2, 2, 2);
+            btnPath.Margin = new Padding(2);
             btnPath.Name = "btnPath";
             btnPath.Size = new Size(78, 62);
             btnPath.StyleController = layoutControl1;
@@ -116,7 +116,7 @@
             btnCancel.Appearance.BackColor = Color.DarkOrange;
             btnCancel.Appearance.Options.UseBackColor = true;
             btnCancel.Location = new Point(171, 313);
-            btnCancel.Margin = new Padding(2, 2, 2, 2);
+            btnCancel.Margin = new Padding(2);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(95, 62);
             btnCancel.StyleController = layoutControl1;
@@ -128,7 +128,7 @@
             btnSave.Appearance.BackColor = Color.DarkOrange;
             btnSave.Appearance.Options.UseBackColor = true;
             btnSave.Location = new Point(62, 313);
-            btnSave.Margin = new Padding(2, 2, 2, 2);
+            btnSave.Margin = new Padding(2);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(97, 62);
             btnSave.StyleController = layoutControl1;
@@ -138,7 +138,7 @@
             // txtGiftAfter
             // 
             txtGiftAfter.Location = new Point(62, 247);
-            txtGiftAfter.Margin = new Padding(2, 2, 2, 2);
+            txtGiftAfter.Margin = new Padding(2);
             txtGiftAfter.Name = "txtGiftAfter";
             txtGiftAfter.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.NumericMaskManager));
             txtGiftAfter.Properties.MaskSettings.Set("mask", "d");
@@ -149,7 +149,7 @@
             // txtBackupPath
             // 
             txtBackupPath.Location = new Point(144, 181);
-            txtBackupPath.Margin = new Padding(2, 2, 2, 2);
+            txtBackupPath.Margin = new Padding(2);
             txtBackupPath.Name = "txtBackupPath";
             txtBackupPath.Properties.ReadOnly = true;
             txtBackupPath.Size = new Size(281, 62);
@@ -159,7 +159,7 @@
             // txtPath
             // 
             txtPath.Location = new Point(144, 115);
-            txtPath.Margin = new Padding(2, 2, 2, 2);
+            txtPath.Margin = new Padding(2);
             txtPath.Name = "txtPath";
             txtPath.Properties.ReadOnly = true;
             txtPath.Size = new Size(281, 62);
@@ -311,7 +311,7 @@
             AutoScaleDimensions = new SizeF(10F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(layoutControl1);
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "SettingDlg";
             RightToLeft = RightToLeft.Yes;
             Size = new Size(598, 441);

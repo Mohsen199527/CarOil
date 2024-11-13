@@ -5,5 +5,7 @@ namespace CarOil.Logic
     {
         void UpdateAll();
         Task UpdateAllAsync();
+        void AddCar(Guid id , CarDetail carDetail);
+        Task AddCarAsync(Guid id, CarDetail carDetail);
     }
 }

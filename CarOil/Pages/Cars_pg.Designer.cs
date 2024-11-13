@@ -32,12 +32,12 @@ namespace CarOil.Pages
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions1 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
+            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions5 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Cars_pg));
-            DevExpress.Utils.SuperToolTip superToolTip1 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.Utils.SuperToolTip superToolTip2 = new DevExpress.Utils.SuperToolTip();
+            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions6 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
+            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions1 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
             DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions2 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
-            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions3 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
-            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions4 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
             navigationFrame1 = new DevExpress.XtraBars.Navigation.NavigationFrame();
             gridViewPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             gridControl1 = new CustomControls.CustomGridControl();
@@ -47,6 +47,7 @@ namespace CarOil.Pages
             cMaker = new DevExpress.XtraGrid.Columns.GridColumn();
             cModel = new DevExpress.XtraGrid.Columns.GridColumn();
             cMotor = new DevExpress.XtraGrid.Columns.GridColumn();
+            cRecommendedVescosity = new DevExpress.XtraGrid.Columns.GridColumn();
             ButtonUI_BottomBar = new DevExpress.XtraBars.Docking2010.WindowsUIButtonPanel();
             toolTipController1 = new DevExpress.Utils.ToolTipController(components);
             AddCustomerPage = new DevExpress.XtraBars.Navigation.NavigationPage();
@@ -56,6 +57,7 @@ namespace CarOil.Pages
             txtMotor = new DevExpress.XtraEditors.TextEdit();
             btnSave = new DevExpress.XtraEditors.SimpleButton();
             BackButtonUI_Save = new DevExpress.XtraBars.Docking2010.WindowsUIButtonPanel();
+            txtRecommandedVescosity = new DevExpress.XtraEditors.TextEdit();
             layoutControlGroup2 = new LayoutControlGroup();
             layoutControlItem1 = new LayoutControlItem();
             emptySpaceItem1 = new EmptySpaceItem();
@@ -66,6 +68,7 @@ namespace CarOil.Pages
             layoutControlItem4 = new LayoutControlItem();
             emptySpaceItem4 = new EmptySpaceItem();
             layoutControlItem8 = new LayoutControlItem();
+            lblRecommandedVescosity = new LayoutControlItem();
             EditCustomerPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             layoutControl2 = new LayoutControl();
             txtMakerEdit = new DevExpress.XtraEditors.TextEdit();
@@ -73,6 +76,7 @@ namespace CarOil.Pages
             txtMotorEdit = new DevExpress.XtraEditors.TextEdit();
             btnModify = new DevExpress.XtraEditors.SimpleButton();
             BackButtonUI_Modify = new DevExpress.XtraBars.Docking2010.WindowsUIButtonPanel();
+            txtRecommanedVesosity_edit = new DevExpress.XtraEditors.TextEdit();
             layoutControlGroup1 = new LayoutControlGroup();
             layoutControlItem5 = new LayoutControlItem();
             emptySpaceItem5 = new EmptySpaceItem();
@@ -83,6 +87,7 @@ namespace CarOil.Pages
             layoutControlItem9 = new LayoutControlItem();
             emptySpaceItem8 = new EmptySpaceItem();
             layoutControlItem10 = new LayoutControlItem();
+            lblRecommanedVesosity_edit = new LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)navigationFrame1).BeginInit();
             navigationFrame1.SuspendLayout();
             gridViewPage.SuspendLayout();
@@ -94,6 +99,7 @@ namespace CarOil.Pages
             ((System.ComponentModel.ISupportInitialize)txtMaker.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtModel.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtMotor.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtRecommandedVescosity.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlGroup2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).BeginInit();
@@ -104,12 +110,14 @@ namespace CarOil.Pages
             ((System.ComponentModel.ISupportInitialize)layoutControlItem4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem4).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem8).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lblRecommandedVescosity).BeginInit();
             EditCustomerPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)layoutControl2).BeginInit();
             layoutControl2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)txtMakerEdit.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtModelEdit.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtMotorEdit.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtRecommanedVesosity_edit.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlGroup1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem5).BeginInit();
@@ -120,6 +128,7 @@ namespace CarOil.Pages
             ((System.ComponentModel.ISupportInitialize)layoutControlItem9).BeginInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem8).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem10).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lblRecommanedVesosity_edit).BeginInit();
             SuspendLayout();
             // 
             // navigationFrame1
@@ -133,7 +142,7 @@ namespace CarOil.Pages
             navigationFrame1.Name = "navigationFrame1";
             navigationFrame1.Pages.AddRange(new DevExpress.XtraBars.Navigation.NavigationPageBase[] { gridViewPage, AddCustomerPage, EditCustomerPage });
             navigationFrame1.SelectedPage = gridViewPage;
-            navigationFrame1.Size = new Size(477, 387);
+            navigationFrame1.Size = new Size(477, 453);
             navigationFrame1.TabIndex = 3;
             navigationFrame1.Text = "navigationFrame1";
             // 
@@ -144,7 +153,7 @@ namespace CarOil.Pages
             gridViewPage.Controls.Add(ButtonUI_BottomBar);
             gridViewPage.Margin = new Padding(3, 2, 3, 2);
             gridViewPage.Name = "gridViewPage";
-            gridViewPage.Size = new Size(477, 387);
+            gridViewPage.Size = new Size(477, 453);
             // 
             // gridControl1
             // 
@@ -154,14 +163,14 @@ namespace CarOil.Pages
             gridControl1.MainView = gridView1;
             gridControl1.Margin = new Padding(3, 2, 3, 2);
             gridControl1.Name = "gridControl1";
-            gridControl1.Size = new Size(477, 323);
+            gridControl1.Size = new Size(477, 389);
             gridControl1.TabIndex = 0;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
             // 
             // gridView1
             // 
             gridView1.ColumnPanelRowHeight = 0;
-            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cNo, cID, cMaker, cModel, cMotor });
+            gridView1.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cNo, cID, cMaker, cModel, cMotor, cRecommendedVescosity });
             gridView1.DetailHeight = 320;
             gridView1.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFullFocus;
             gridView1.FooterPanelHeight = 0;
@@ -185,7 +194,7 @@ namespace CarOil.Pages
             cNo.UnboundDataType = typeof(int);
             cNo.Visible = true;
             cNo.VisibleIndex = 0;
-            cNo.Width = 94;
+            cNo.Width = 90;
             // 
             // cID
             // 
@@ -203,7 +212,7 @@ namespace CarOil.Pages
             cMaker.Name = "cMaker";
             cMaker.Visible = true;
             cMaker.VisibleIndex = 1;
-            cMaker.Width = 468;
+            cMaker.Width = 408;
             // 
             // cModel
             // 
@@ -213,7 +222,7 @@ namespace CarOil.Pages
             cModel.Name = "cModel";
             cModel.Visible = true;
             cModel.VisibleIndex = 2;
-            cModel.Width = 468;
+            cModel.Width = 372;
             // 
             // cMotor
             // 
@@ -223,20 +232,29 @@ namespace CarOil.Pages
             cMotor.Name = "cMotor";
             cMotor.Visible = true;
             cMotor.VisibleIndex = 3;
-            cMotor.Width = 476;
+            cMotor.Width = 333;
+            // 
+            // cRecommendedVescosity
+            // 
+            cRecommendedVescosity.Caption = "درجة اللزوجة الموصى بها";
+            cRecommendedVescosity.FieldName = "RecommandedVescosity";
+            cRecommendedVescosity.Name = "cRecommendedVescosity";
+            cRecommendedVescosity.Visible = true;
+            cRecommendedVescosity.VisibleIndex = 4;
+            cRecommendedVescosity.Width = 335;
             // 
             // ButtonUI_BottomBar
             // 
             ButtonUI_BottomBar.AppearanceButton.Normal.BackColor = Color.Transparent;
             ButtonUI_BottomBar.AppearanceButton.Normal.Options.UseBackColor = true;
             ButtonUI_BottomBar.BackColor = Color.Transparent;
-            windowsuiButtonImageOptions1.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions1.SvgImage");
-            windowsuiButtonImageOptions2.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions2.SvgImage");
-            ButtonUI_BottomBar.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions1, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "اضافة سيارة", -1, true, superToolTip1, true, false, true, (short)1, -1, false), new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions2, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "تعديل في السيارة", -1, true, null, true, false, true, (short)2, -1, false) });
+            windowsuiButtonImageOptions5.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions5.SvgImage");
+            windowsuiButtonImageOptions6.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions6.SvgImage");
+            ButtonUI_BottomBar.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions5, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "اضافة سيارة", -1, true, superToolTip2, true, false, true, (short)1, -1, false), new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions6, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "تعديل في السيارة", -1, true, null, true, false, true, (short)2, -1, false) });
             ButtonUI_BottomBar.ContentAlignment = ContentAlignment.MiddleRight;
             ButtonUI_BottomBar.Dock = DockStyle.Bottom;
             ButtonUI_BottomBar.ForeColor = Color.DarkOrange;
-            ButtonUI_BottomBar.Location = new Point(0, 323);
+            ButtonUI_BottomBar.Location = new Point(0, 389);
             ButtonUI_BottomBar.Margin = new Padding(3, 2, 3, 2);
             ButtonUI_BottomBar.Name = "ButtonUI_BottomBar";
             ButtonUI_BottomBar.Padding = new Padding(13, 15, 13, 15);
@@ -251,7 +269,7 @@ namespace CarOil.Pages
             AddCustomerPage.Controls.Add(layoutControl1);
             AddCustomerPage.Margin = new Padding(3, 2, 3, 2);
             AddCustomerPage.Name = "AddCustomerPage";
-            AddCustomerPage.Size = new Size(477, 387);
+            AddCustomerPage.Size = new Size(477, 453);
             // 
             // layoutControl1
             // 
@@ -260,13 +278,14 @@ namespace CarOil.Pages
             layoutControl1.Controls.Add(txtMotor);
             layoutControl1.Controls.Add(btnSave);
             layoutControl1.Controls.Add(BackButtonUI_Save);
+            layoutControl1.Controls.Add(txtRecommandedVescosity);
             layoutControl1.Dock = DockStyle.Fill;
             layoutControl1.Location = new Point(0, 0);
             layoutControl1.Margin = new Padding(0);
             layoutControl1.Name = "layoutControl1";
             layoutControl1.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl1.Root = layoutControlGroup2;
-            layoutControl1.Size = new Size(477, 387);
+            layoutControl1.Size = new Size(477, 453);
             layoutControl1.TabIndex = 2;
             layoutControl1.Text = "layoutControl1";
             // 
@@ -275,7 +294,7 @@ namespace CarOil.Pages
             txtMaker.Location = new Point(62, 83);
             txtMaker.Margin = new Padding(0);
             txtMaker.Name = "txtMaker";
-            txtMaker.Size = new Size(282, 62);
+            txtMaker.Size = new Size(229, 62);
             txtMaker.StyleController = layoutControl1;
             txtMaker.TabIndex = 2;
             // 
@@ -284,7 +303,7 @@ namespace CarOil.Pages
             txtModel.Location = new Point(62, 149);
             txtModel.Margin = new Padding(0);
             txtModel.Name = "txtModel";
-            txtModel.Size = new Size(282, 62);
+            txtModel.Size = new Size(229, 62);
             txtModel.StyleController = layoutControl1;
             txtModel.TabIndex = 3;
             // 
@@ -295,7 +314,7 @@ namespace CarOil.Pages
             txtMotor.Name = "txtMotor";
             txtMotor.Properties.AdvancedModeOptions.UseDirectXPaint = DevExpress.Utils.DefaultBoolean.True;
             txtMotor.Properties.EditValueChangedDelay = 1000;
-            txtMotor.Size = new Size(282, 62);
+            txtMotor.Size = new Size(229, 62);
             txtMotor.StyleController = layoutControl1;
             txtMotor.TabIndex = 7;
             // 
@@ -303,7 +322,7 @@ namespace CarOil.Pages
             // 
             btnSave.Appearance.BackColor = Color.DarkOrange;
             btnSave.Appearance.Options.UseBackColor = true;
-            btnSave.Location = new Point(62, 281);
+            btnSave.Location = new Point(62, 347);
             btnSave.Margin = new Padding(0);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(97, 62);
@@ -313,8 +332,8 @@ namespace CarOil.Pages
             // 
             // BackButtonUI_Save
             // 
-            windowsuiButtonImageOptions3.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions3.SvgImage");
-            BackButtonUI_Save.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions3, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
+            windowsuiButtonImageOptions1.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions1.SvgImage");
+            BackButtonUI_Save.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions1, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
             BackButtonUI_Save.ContentAlignment = ContentAlignment.TopLeft;
             BackButtonUI_Save.ForeColor = Color.DarkOrange;
             BackButtonUI_Save.Location = new Point(12, 12);
@@ -324,13 +343,22 @@ namespace CarOil.Pages
             BackButtonUI_Save.Size = new Size(46, 133);
             BackButtonUI_Save.TabIndex = 0;
             // 
+            // txtRecommandedVescosity
+            // 
+            txtRecommandedVescosity.Location = new Point(62, 281);
+            txtRecommandedVescosity.Margin = new Padding(3, 2, 3, 2);
+            txtRecommandedVescosity.Name = "txtRecommandedVescosity";
+            txtRecommandedVescosity.Size = new Size(229, 62);
+            txtRecommandedVescosity.StyleController = layoutControl1;
+            txtRecommandedVescosity.TabIndex = 9;
+            // 
             // layoutControlGroup2
             // 
             layoutControlGroup2.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
             layoutControlGroup2.GroupBordersVisible = false;
-            layoutControlGroup2.Items.AddRange(new BaseLayoutItem[] { layoutControlItem1, emptySpaceItem1, layoutControlItem2, emptySpaceItem2, emptySpaceItem3, layoutControlItem3, layoutControlItem4, emptySpaceItem4, layoutControlItem8 });
+            layoutControlGroup2.Items.AddRange(new BaseLayoutItem[] { layoutControlItem1, emptySpaceItem1, layoutControlItem2, emptySpaceItem2, emptySpaceItem3, layoutControlItem3, layoutControlItem4, emptySpaceItem4, layoutControlItem8, lblRecommandedVescosity });
             layoutControlGroup2.Name = "Root";
-            layoutControlGroup2.Size = new Size(477, 387);
+            layoutControlGroup2.Size = new Size(477, 453);
             layoutControlGroup2.TextVisible = false;
             // 
             // layoutControlItem1
@@ -340,7 +368,7 @@ namespace CarOil.Pages
             layoutControlItem1.Name = "layoutControlItem2";
             layoutControlItem1.Size = new Size(407, 66);
             layoutControlItem1.Text = "الموديل";
-            layoutControlItem1.TextSize = new Size(109, 32);
+            layoutControlItem1.TextSize = new Size(162, 32);
             // 
             // emptySpaceItem1
             // 
@@ -349,14 +377,14 @@ namespace CarOil.Pages
             emptySpaceItem1.MaxSize = new Size(50, 0);
             emptySpaceItem1.MinSize = new Size(50, 10);
             emptySpaceItem1.Name = "emptySpaceItem2";
-            emptySpaceItem1.Size = new Size(50, 230);
+            emptySpaceItem1.Size = new Size(50, 296);
             emptySpaceItem1.SizeConstraintsType = SizeConstraintsType.Custom;
             emptySpaceItem1.TextSize = new Size(0, 0);
             // 
             // layoutControlItem2
             // 
             layoutControlItem2.Control = btnSave;
-            layoutControlItem2.Location = new Point(50, 269);
+            layoutControlItem2.Location = new Point(50, 335);
             layoutControlItem2.MaxSize = new Size(101, 66);
             layoutControlItem2.MinSize = new Size(101, 66);
             layoutControlItem2.Name = "layoutControlItem4";
@@ -379,7 +407,7 @@ namespace CarOil.Pages
             // emptySpaceItem3
             // 
             emptySpaceItem3.AllowHotTrack = false;
-            emptySpaceItem3.Location = new Point(50, 335);
+            emptySpaceItem3.Location = new Point(50, 401);
             emptySpaceItem3.MinSize = new Size(104, 30);
             emptySpaceItem3.Name = "emptySpaceItem4";
             emptySpaceItem3.Size = new Size(407, 32);
@@ -393,7 +421,7 @@ namespace CarOil.Pages
             layoutControlItem3.Name = "layoutControlItem3";
             layoutControlItem3.Size = new Size(407, 66);
             layoutControlItem3.Text = "المحرك";
-            layoutControlItem3.TextSize = new Size(109, 32);
+            layoutControlItem3.TextSize = new Size(162, 32);
             // 
             // layoutControlItem4
             // 
@@ -410,7 +438,7 @@ namespace CarOil.Pages
             // emptySpaceItem4
             // 
             emptySpaceItem4.AllowHotTrack = false;
-            emptySpaceItem4.Location = new Point(151, 269);
+            emptySpaceItem4.Location = new Point(151, 335);
             emptySpaceItem4.MaxSize = new Size(0, 66);
             emptySpaceItem4.MinSize = new Size(104, 66);
             emptySpaceItem4.Name = "emptySpaceItem3";
@@ -425,7 +453,16 @@ namespace CarOil.Pages
             layoutControlItem8.Name = "layoutControlItem1";
             layoutControlItem8.Size = new Size(407, 66);
             layoutControlItem8.Text = "الشركة المصنعة";
-            layoutControlItem8.TextSize = new Size(109, 32);
+            layoutControlItem8.TextSize = new Size(162, 32);
+            // 
+            // lblRecommandedVescosity
+            // 
+            lblRecommandedVescosity.Control = txtRecommandedVescosity;
+            lblRecommandedVescosity.Location = new Point(50, 269);
+            lblRecommandedVescosity.Name = "lblRecommandedVescosity";
+            lblRecommandedVescosity.Size = new Size(407, 66);
+            lblRecommandedVescosity.Text = "درجة اللزوجة الموصى بها";
+            lblRecommandedVescosity.TextSize = new Size(162, 32);
             // 
             // EditCustomerPage
             // 
@@ -433,7 +470,7 @@ namespace CarOil.Pages
             EditCustomerPage.Controls.Add(layoutControl2);
             EditCustomerPage.Margin = new Padding(3, 2, 3, 2);
             EditCustomerPage.Name = "EditCustomerPage";
-            EditCustomerPage.Size = new Size(477, 387);
+            EditCustomerPage.Size = new Size(477, 453);
             // 
             // layoutControl2
             // 
@@ -442,13 +479,14 @@ namespace CarOil.Pages
             layoutControl2.Controls.Add(txtMotorEdit);
             layoutControl2.Controls.Add(btnModify);
             layoutControl2.Controls.Add(BackButtonUI_Modify);
+            layoutControl2.Controls.Add(txtRecommanedVesosity_edit);
             layoutControl2.Dock = DockStyle.Fill;
             layoutControl2.Location = new Point(0, 0);
             layoutControl2.Margin = new Padding(0);
             layoutControl2.Name = "layoutControl2";
             layoutControl2.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl2.Root = layoutControlGroup1;
-            layoutControl2.Size = new Size(477, 387);
+            layoutControl2.Size = new Size(477, 453);
             layoutControl2.TabIndex = 1;
             layoutControl2.Text = "layoutControl2";
             // 
@@ -457,7 +495,7 @@ namespace CarOil.Pages
             txtMakerEdit.Location = new Point(56, 85);
             txtMakerEdit.Margin = new Padding(0);
             txtMakerEdit.Name = "txtMakerEdit";
-            txtMakerEdit.Size = new Size(344, 62);
+            txtMakerEdit.Size = new Size(235, 62);
             txtMakerEdit.StyleController = layoutControl2;
             txtMakerEdit.TabIndex = 2;
             // 
@@ -466,7 +504,7 @@ namespace CarOil.Pages
             txtModelEdit.Location = new Point(56, 151);
             txtModelEdit.Margin = new Padding(0);
             txtModelEdit.Name = "txtModelEdit";
-            txtModelEdit.Size = new Size(344, 62);
+            txtModelEdit.Size = new Size(235, 62);
             txtModelEdit.StyleController = layoutControl2;
             txtModelEdit.TabIndex = 3;
             // 
@@ -477,7 +515,7 @@ namespace CarOil.Pages
             txtMotorEdit.Name = "txtMotorEdit";
             txtMotorEdit.Properties.AdvancedModeOptions.UseDirectXPaint = DevExpress.Utils.DefaultBoolean.True;
             txtMotorEdit.Properties.EditValueChangedDelay = 1000;
-            txtMotorEdit.Size = new Size(344, 62);
+            txtMotorEdit.Size = new Size(235, 62);
             txtMotorEdit.StyleController = layoutControl2;
             txtMotorEdit.TabIndex = 7;
             // 
@@ -485,7 +523,7 @@ namespace CarOil.Pages
             // 
             btnModify.Appearance.BackColor = Color.DarkOrange;
             btnModify.Appearance.Options.UseBackColor = true;
-            btnModify.Location = new Point(56, 283);
+            btnModify.Location = new Point(56, 349);
             btnModify.Margin = new Padding(0);
             btnModify.Name = "btnModify";
             btnModify.Size = new Size(104, 62);
@@ -495,8 +533,8 @@ namespace CarOil.Pages
             // 
             // BackButtonUI_Modify
             // 
-            windowsuiButtonImageOptions4.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions4.SvgImage");
-            BackButtonUI_Modify.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions4, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
+            windowsuiButtonImageOptions2.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions2.SvgImage");
+            BackButtonUI_Modify.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions2, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
             BackButtonUI_Modify.ContentAlignment = ContentAlignment.TopLeft;
             BackButtonUI_Modify.ForeColor = Color.DarkOrange;
             BackButtonUI_Modify.Location = new Point(12, 12);
@@ -506,13 +544,22 @@ namespace CarOil.Pages
             BackButtonUI_Modify.Size = new Size(40, 135);
             BackButtonUI_Modify.TabIndex = 0;
             // 
+            // txtRecommanedVesosity_edit
+            // 
+            txtRecommanedVesosity_edit.Location = new Point(56, 283);
+            txtRecommanedVesosity_edit.Margin = new Padding(3, 2, 3, 2);
+            txtRecommanedVesosity_edit.Name = "txtRecommanedVesosity_edit";
+            txtRecommanedVesosity_edit.Size = new Size(235, 62);
+            txtRecommanedVesosity_edit.StyleController = layoutControl2;
+            txtRecommanedVesosity_edit.TabIndex = 9;
+            // 
             // layoutControlGroup1
             // 
             layoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
             layoutControlGroup1.GroupBordersVisible = false;
-            layoutControlGroup1.Items.AddRange(new BaseLayoutItem[] { layoutControlItem5, emptySpaceItem5, layoutControlItem6, emptySpaceItem6, emptySpaceItem7, layoutControlItem7, layoutControlItem9, emptySpaceItem8, layoutControlItem10 });
+            layoutControlGroup1.Items.AddRange(new BaseLayoutItem[] { layoutControlItem5, emptySpaceItem5, layoutControlItem6, emptySpaceItem6, emptySpaceItem7, layoutControlItem7, layoutControlItem9, emptySpaceItem8, layoutControlItem10, lblRecommanedVesosity_edit });
             layoutControlGroup1.Name = "Root";
-            layoutControlGroup1.Size = new Size(477, 387);
+            layoutControlGroup1.Size = new Size(477, 453);
             layoutControlGroup1.TextVisible = false;
             // 
             // layoutControlItem5
@@ -522,20 +569,20 @@ namespace CarOil.Pages
             layoutControlItem5.Name = "layoutControlItem2";
             layoutControlItem5.Size = new Size(413, 66);
             layoutControlItem5.Text = "الموديل";
-            layoutControlItem5.TextSize = new Size(53, 32);
+            layoutControlItem5.TextSize = new Size(162, 32);
             // 
             // emptySpaceItem5
             // 
             emptySpaceItem5.AllowHotTrack = false;
             emptySpaceItem5.Location = new Point(0, 139);
             emptySpaceItem5.Name = "emptySpaceItem2";
-            emptySpaceItem5.Size = new Size(44, 228);
+            emptySpaceItem5.Size = new Size(44, 264);
             emptySpaceItem5.TextSize = new Size(0, 0);
             // 
             // layoutControlItem6
             // 
             layoutControlItem6.Control = btnModify;
-            layoutControlItem6.Location = new Point(44, 271);
+            layoutControlItem6.Location = new Point(44, 337);
             layoutControlItem6.MaxSize = new Size(108, 66);
             layoutControlItem6.MinSize = new Size(108, 66);
             layoutControlItem6.Name = "layoutControlItem4";
@@ -558,10 +605,10 @@ namespace CarOil.Pages
             // emptySpaceItem7
             // 
             emptySpaceItem7.AllowHotTrack = false;
-            emptySpaceItem7.Location = new Point(44, 337);
+            emptySpaceItem7.Location = new Point(0, 403);
             emptySpaceItem7.MinSize = new Size(13, 1);
             emptySpaceItem7.Name = "emptySpaceItem4";
-            emptySpaceItem7.Size = new Size(413, 30);
+            emptySpaceItem7.Size = new Size(457, 30);
             emptySpaceItem7.SizeConstraintsType = SizeConstraintsType.Custom;
             emptySpaceItem7.TextSize = new Size(0, 0);
             // 
@@ -572,7 +619,7 @@ namespace CarOil.Pages
             layoutControlItem7.Name = "layoutControlItem3";
             layoutControlItem7.Size = new Size(413, 66);
             layoutControlItem7.Text = "المحرك";
-            layoutControlItem7.TextSize = new Size(53, 32);
+            layoutControlItem7.TextSize = new Size(162, 32);
             // 
             // layoutControlItem9
             // 
@@ -589,7 +636,7 @@ namespace CarOil.Pages
             // emptySpaceItem8
             // 
             emptySpaceItem8.AllowHotTrack = false;
-            emptySpaceItem8.Location = new Point(152, 271);
+            emptySpaceItem8.Location = new Point(152, 337);
             emptySpaceItem8.MinSize = new Size(104, 24);
             emptySpaceItem8.Name = "emptySpaceItem3";
             emptySpaceItem8.Size = new Size(305, 66);
@@ -603,7 +650,16 @@ namespace CarOil.Pages
             layoutControlItem10.Name = "layoutControlItem1";
             layoutControlItem10.Size = new Size(413, 66);
             layoutControlItem10.Text = "السيارة";
-            layoutControlItem10.TextSize = new Size(53, 32);
+            layoutControlItem10.TextSize = new Size(162, 32);
+            // 
+            // lblRecommanedVesosity_edit
+            // 
+            lblRecommanedVesosity_edit.Control = txtRecommanedVesosity_edit;
+            lblRecommanedVesosity_edit.Location = new Point(44, 271);
+            lblRecommanedVesosity_edit.Name = "lblRecommanedVesosity_edit";
+            lblRecommanedVesosity_edit.Size = new Size(413, 66);
+            lblRecommanedVesosity_edit.Text = "درجة اللزوجة الموصى بها";
+            lblRecommanedVesosity_edit.TextSize = new Size(162, 32);
             // 
             // Cars_pg
             // 
@@ -613,7 +669,7 @@ namespace CarOil.Pages
             Margin = new Padding(3, 2, 3, 2);
             Name = "Cars_pg";
             RightToLeft = RightToLeft.Yes;
-            Size = new Size(477, 387);
+            Size = new Size(477, 453);
             ((System.ComponentModel.ISupportInitialize)navigationFrame1).EndInit();
             navigationFrame1.ResumeLayout(false);
             gridViewPage.ResumeLayout(false);
@@ -625,6 +681,7 @@ namespace CarOil.Pages
             ((System.ComponentModel.ISupportInitialize)txtMaker.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtModel.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtMotor.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtRecommandedVescosity.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlGroup2).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem1).EndInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).EndInit();
@@ -635,12 +692,14 @@ namespace CarOil.Pages
             ((System.ComponentModel.ISupportInitialize)layoutControlItem4).EndInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem4).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem8).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lblRecommandedVescosity).EndInit();
             EditCustomerPage.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)layoutControl2).EndInit();
             layoutControl2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)txtMakerEdit.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtModelEdit.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtMotorEdit.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtRecommanedVesosity_edit.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlGroup1).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem5).EndInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem5).EndInit();
@@ -651,6 +710,7 @@ namespace CarOil.Pages
             ((System.ComponentModel.ISupportInitialize)layoutControlItem9).EndInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem8).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem10).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lblRecommanedVesosity_edit).EndInit();
             ResumeLayout(false);
         }
 
@@ -701,5 +761,10 @@ namespace CarOil.Pages
         private LayoutControlItem layoutControlItem8;
         private DevExpress.Utils.ToolTipController toolTipController1;
         private DevExpress.XtraGrid.Columns.GridColumn cNo;
+        private DevExpress.XtraEditors.TextEdit txtRecommandedVescosity;
+        private LayoutControlItem lblRecommandedVescosity;
+        private DevExpress.XtraGrid.Columns.GridColumn cRecommendedVescosity;
+        private DevExpress.XtraEditors.TextEdit txtRecommanedVesosity_edit;
+        private LayoutControlItem lblRecommanedVesosity_edit;
     }
 }

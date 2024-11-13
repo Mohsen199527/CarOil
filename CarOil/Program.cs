@@ -12,6 +12,7 @@ namespace CarOil
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
             MainServices.InitPath();
+            MainServices.InitModels();
             MainServices.InitServices();
             MainServices.InitViewModels();
             var _mfrm = new MainView();

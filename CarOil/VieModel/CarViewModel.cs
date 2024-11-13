@@ -61,6 +61,21 @@ namespace CarOil.VieModel
             }
         }
 
+
+        private string? _recommendedViscosity = string.Empty;
+        public string? RecommendedViscosity
+        {
+            get { return _recommendedViscosity; }
+            set
+            {
+                if (_recommendedViscosity != value)
+                {
+                    _recommendedViscosity = value;
+                    OnPropertyChanged(nameof(RecommendedViscosity));
+                }
+            }
+        }
+
         private ICollection<Car> _Cars = new List<Car>();
         public ICollection<Car> Cars
         {
@@ -72,7 +87,6 @@ namespace CarOil.VieModel
             {
                 _Cars = value;
                 OnPropertyChanged(nameof(Cars));
-                //MainServices.Actions[(Int16)MainServices.ActionName.LookupCar_Customer].Invoke();
             }
         }
 
@@ -91,6 +105,7 @@ namespace CarOil.VieModel
                 Maker = this.Maker,
                 Model = this.Model,
                 Motor = this.Motor,
+                RecommandedVescosity = this.RecommendedViscosity
             }.IsNullMaker().
             IsNullModel().
             IsNullMotor().
@@ -105,6 +120,7 @@ namespace CarOil.VieModel
                 Maker = this.Maker,
                 Model = this.Model,
                 Motor = this.Motor,
+                RecommandedVescosity = this.RecommendedViscosity
             }.IsNullMaker().
             IsNullModel().
             IsNullMotor().
@@ -119,10 +135,11 @@ namespace CarOil.VieModel
                 Maker = this.Maker,
                 Model = this.Model,
                 Motor = this.Motor,
+                RecommandedVescosity = this.RecommendedViscosity
             });
         }
 
-        public void LoadCustomer(Object Car)
+        public void LoadCar(Object Car)
         {
             if (Car is not null)
             {
@@ -131,6 +148,7 @@ namespace CarOil.VieModel
                 Maker = _car.Maker;
                 Model = _car.Model;
                 Motor = _car.Motor;
+                RecommendedViscosity = _car.RecommandedVescosity;
             }
         }
 
@@ -145,6 +163,7 @@ namespace CarOil.VieModel
             Maker = string.Empty;
             Model = string.Empty;
             Motor = string.Empty;
+            RecommendedViscosity = string.Empty;
         }
 
         public void LoadRefreshSource()
@@ -160,6 +179,7 @@ namespace CarOil.VieModel
                 Maker = this.Maker,
                 Model = this.Model,
                 Motor = this.Motor,
+                RecommandedVescosity = this.RecommendedViscosity,
             });
             await MainServices.CustomerServices.UpdateAllAsync();
         }

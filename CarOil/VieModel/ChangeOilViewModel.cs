@@ -1,6 +1,4 @@
-﻿using CarOil.Infra.JsonServices;
-using CarOil.Logic;
-using CarOil.Shared;
+﻿using CarOil.Shared;
 using System.ComponentModel;
 
 namespace CarOil.VieModel
@@ -15,7 +13,10 @@ namespace CarOil.VieModel
         private DateTime? _registerdate;
         private bool _filterreplace;
         private Oil? _oil;
+        private Car? _car;
         private Guid _id;
+        private string? _notices;
+        private string? _vin;
 
         public Guid ID
         {
@@ -61,6 +62,20 @@ namespace CarOil.VieModel
             }
         }
 
+        public Car? Car
+        {
+            get { return _car; }
+            set
+            {
+                if (_car != value)
+                {
+                    _car = value;
+                    Oil = CarDetails.FirstOrDefault(n => n.Car?.ID == _car?.ID)?.Oil ?? new();
+                    OnPropertyChanged(nameof(Car));
+                }
+            }
+        }
+
         public bool FilterReplace
         {
             get { return _filterreplace; }
@@ -101,10 +116,43 @@ namespace CarOil.VieModel
             }
         }
 
+        public string? Notices
+        {
+            get
+            {
+                return _notices;
+            }
+            set
+            {
+                if (_notices != value)
+                {
+                    _notices = value;
+                    OnPropertyChanged(nameof(Notices));
+                }
+            }
+        }
+
+        public string? VIN
+        {
+            get
+            {
+                return _vin;
+            }
+            set
+            {
+                if (_vin != value)
+                {
+                    _vin = value;
+                    OnPropertyChanged(nameof(VIN));
+                }
+            }
+        }
+
         public string? CustomerName { get => Customer!.Name; }
         public string? PhoneNumber { get => Customer!.Pnumber; }
-        public string? CarName { get => Customer!.Car!.FullName; }
+        public string? CarName { get => Car!.FullName; }
         public string? BarCode { get => Customer!.BarCode; }
+        public IEnumerable<CarDetail> CarDetails { get => Customer?.CarDetails ?? new List<CarDetail>(); }
 
 
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -119,11 +167,17 @@ namespace CarOil.VieModel
             return MainServices.GuidnessServices.AddAsync(new CarOil.Shared.Guidness()
             {
                 Customer = this.Customer ?? new Customer(),
+                Car = this.Car,
+                Oil = this.Oil,
                 CurrentDistance = this.CurrentDistance,
                 NextChange = this.NextChange,
                 FilterReplace = this.FilterReplace,
+                Notices = this.Notices,
                 BarCode = GenerateBarCode(),
-            }.IsNullCustomer() );
+            }.
+            IsNullCustomer().
+            IsNullCar().
+            IsNullOil() );
         }
 
         public Task Update()
@@ -132,33 +186,33 @@ namespace CarOil.VieModel
             {
                 ID = ID,
                 Customer = this.Customer ?? new Customer(),
+                Car = Car,
+                Oil = Oil,
                 CurrentDistance = this.CurrentDistance,
                 NextChange = this.NextChange,
                 FilterReplace = this.FilterReplace,
+                Notices = this.Notices,
                 BarCode = GenerateBarCode(),
-            }.IsNullCustomer());
+            }.
+            IsNullCustomer().
+            IsNullCar().
+            IsNullOil());
         }
 
-        private void CalculateNextChangeDistance()
-        {
-            NextChange = CurrentDistance + (Customer!.Oil != null ? Customer.Oil.Change : 0);
-        }
+        private void CalculateNextChangeDistance() => NextChange = CurrentDistance + (Oil != null ? Oil.Change : 0);
 
         public void LoadCustomer(Object customer)
         {
             var _customer = (Customer)customer;
             Customer = _customer ?? new Customer();
-            Oil = _customer!.Oil ?? new Oil();
-            CurrentDistance = 0;
-            NextChange = 0;
-            FilterReplace = false;
         }
         public void LoadGuidness(Object guidness)
         {
             var _guidness = (Guidness)guidness;
             ID = _guidness.ID;
             Customer = _guidness.Customer ?? new Customer();
-            Oil = _guidness.Customer!.Oil ?? new Oil();
+            Oil = _guidness.Oil ?? new Oil();
+            Car = _guidness.Car ?? new Car();
             CurrentDistance = _guidness.CurrentDistance;
             NextChange = _guidness.NextChange;
             FilterReplace = _guidness.FilterReplace;
@@ -166,7 +220,10 @@ namespace CarOil.VieModel
 
         public void Clear()
         {
+            Oil = new Oil();
+            Car = new Car();
             CurrentDistance = 0;
+            VIN = string.Empty;
             NextChange = 0;
             FilterReplace = false;
         }
@@ -179,12 +236,15 @@ namespace CarOil.VieModel
 
         public async void UpdateOil(Oil oil)
         {
-            if (Customer?.Oil?.GetHashCode() != oil?.GetHashCode() && oil != null)
+            var _oil = Customer?.CarDetails?.FirstOrDefault(n=> n.Oil?.ID ==  oil.ID)?.Oil;
+            if (_oil is not null)
             {
-                Customer!.Oil = oil;
-                await MainServices.CustomerServices.UpdateAsync(Customer);
+                _oil = oil;
+                await MainServices.CustomerServices?.UpdateAsync(Customer);
             }
         }
+
+         
 
     }
 }

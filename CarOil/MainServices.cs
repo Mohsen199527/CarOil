@@ -1,11 +1,13 @@
 ﻿using CarOil.Infra.JsonServices;
 using CarOil.Logic;
+using CarOil.Shared;
 using CarOil.VieModel;
 
 namespace CarOil
 {
     public class MainServices
     {
+
         public static string CustomerFilePath { get; set; } = $"{Properties.Settings.Default.Path}\\Customers.json";
         public static string CarFilePath { get; set; } = $"{Properties.Settings.Default.Path}\\Cars.json";
         public static string OilFilePath { get; set; } = $"{Properties.Settings.Default.Path}\\Oils.json";
@@ -20,7 +22,9 @@ namespace CarOil
         public static CustomerViewModel? CustomerViewModel { get; set; }
         public static OilViewModel? OilViewModel { get; set; }     
         public static GuidnessViewModel? GuidnessViewModel { get; set; } 
-        public static SettingsViewModel? SettingsViewModel { get; set; } 
+        public static SettingsViewModel? SettingsViewModel { get; set; }
+
+        public static Customer? Customer { get; set; }
 
         //public static Dictionary<int, Action> Actions { get; set; } = new Dictionary<int, Action>();
         public static Form? MainForm { get; set; }
@@ -73,6 +77,12 @@ namespace CarOil
             OilServices = new OilService(new OilServices(OilFilePath));
             CustomerServices = new CustomerService(new CustomerServices(CustomerFilePath));
         }
+
+        public static void InitModels()
+        {
+            Customer = new();
+        }
+
 
 
         public enum ActionName

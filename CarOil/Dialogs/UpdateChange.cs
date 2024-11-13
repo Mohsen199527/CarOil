@@ -26,6 +26,9 @@ namespace CarOil.Dialogs
             txtPhoneNumber.DataBindings.Add(nameof(txtPhoneNumber.Text), viewModel, nameof(viewModel.PhoneNumber), true, DataSourceUpdateMode.OnPropertyChanged);
             txtCarName.DataBindings.Add(nameof(txtCarName.Text), viewModel, nameof(viewModel.CarName), true, DataSourceUpdateMode.OnPropertyChanged);
             txtBarCode.DataBindings.Add(nameof(txtBarCode.Text), viewModel, nameof(viewModel.BarCode), true, DataSourceUpdateMode.OnPropertyChanged);
+            slkpCars.DataBindings.Add(nameof(slkpCars.DataSource), viewModel, nameof(viewModel.CarDetails), true, DataSourceUpdateMode.OnPropertyChanged);
+            slkpCars.DataBindings.Add(nameof(slkpCars.EditValue), viewModel, nameof(viewModel.Car), true, DataSourceUpdateMode.OnPropertyChanged);
+            txtNotions.DataBindings.Add(nameof(txtNotions.Text), viewModel, nameof(viewModel.Notices), true, DataSourceUpdateMode.OnPropertyChanged);
         }
 
         private void InitEvent()
@@ -36,35 +39,82 @@ namespace CarOil.Dialogs
             slkpOils.EditValueChanging += SlkpOils_EditValueChanging;
             slkpOils.EditValueChanged += SlkpOils_EditValueChanged;
             slkpOils.ButtonClick += SlkpOils_ButtonClick;
+            slkpCars.ButtonClick += SlkpCars_ButtonClick;
+        }
+
+        private void SlkpCars_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
+        {
+            try
+            {
+                if (e.Button.Kind == DevExpress.XtraEditors.Controls.ButtonPredefines.Plus)
+                {
+                    new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, new Dialogs.AddCustomerCar(viewModel.Customer!.ID) { Dock = DockStyle.Fill }).ShowDialog();
+                }
+            }
+            catch (Exception ex)
+            {
+                new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, ex.Message, MessageBoxButtons.OK).ShowDialog();
+            }
         }
 
         private void SlkpOils_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
-            if (e.Button.Kind == DevExpress.XtraEditors.Controls.ButtonPredefines.Plus)
+            try
             {
-                new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, new Dialogs.AddOils() { Dock = DockStyle.Fill }).ShowDialog();
+                if (e.Button.Kind == DevExpress.XtraEditors.Controls.ButtonPredefines.Plus)
+                {
+                    new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, new Dialogs.AddOils() { Dock = DockStyle.Fill }).ShowDialog();
+                }
             }
+            catch (Exception ex)
+            {
+                new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, ex.Message, MessageBoxButtons.OK).ShowDialog();
+            }
+
         }
 
         private void SlkpOils_EditValueChanged(object? sender, EventArgs e)
         {
-            viewModel.UpdateOil((Oil)((DevExpress.XtraEditors.Controls.ChangingEventArgs)e).NewValue);
+            try
+            {
+                viewModel.UpdateOil((Oil)((DevExpress.XtraEditors.Controls.ChangingEventArgs)e).NewValue);
+            }
+            catch (Exception ex)
+            {
+                new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, ex.Message, MessageBoxButtons.OK).ShowDialog();
+            }
         }
 
         private void SlkpOils_EditValueChanging(object sender, DevExpress.XtraEditors.Controls.ChangingEventArgs e)
         {
-            if (new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, "هل تريد تغير الزيت لزبون", MessageBoxButtons.OKCancel).ShowDialog() != DialogResult.OK)
+            try
             {
-                e.Cancel = true;
+                if (new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, "هل تريد تغير الزيت لزبون", MessageBoxButtons.OKCancel).ShowDialog() != DialogResult.OK)
+                {
+                    e.Cancel = true;
+                }
             }
+            catch (Exception ex)
+            {
+                new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, ex.Message, MessageBoxButtons.OK).ShowDialog();
+            }
+
         }
 
         private void SlkpCustomer_ButtonClick(object sender, DevExpress.XtraEditors.Controls.ButtonPressedEventArgs e)
         {
-            if (e.Button.Kind == DevExpress.XtraEditors.Controls.ButtonPredefines.Plus)
+            try
             {
-                new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, new Dialogs.AddCustomers() { Dock = DockStyle.Fill }).ShowDialog();
+                if (e.Button.Kind == DevExpress.XtraEditors.Controls.ButtonPredefines.Plus)
+                {
+                    new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, new Dialogs.AddCustomers() { Dock = DockStyle.Fill }).ShowDialog();
+                }
             }
+            catch (Exception ex)
+            {
+                new DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog(MainServices.MainForm, ex.Message, MessageBoxButtons.OK).ShowDialog();
+            }
+
         }
 
         private void BtnCancel_Click(object? sender, EventArgs e)
@@ -85,7 +135,7 @@ namespace CarOil.Dialogs
             {
                 await viewModel.Update();
                 viewModel.Clear();
-                MainServices.GuidnessViewModel.LoadRefreshSource();
+                MainServices.GuidnessViewModel?.LoadRefreshSource();
                 ((DevExpress.XtraBars.Docking2010.Customization.FlyoutDialog)this.Parent!).Close();
             }
             catch (Exception ex)

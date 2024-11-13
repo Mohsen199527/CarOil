@@ -68,5 +68,15 @@ namespace CarOil.Logic
         {
             return _repositoryJson.UpdateAllAsync();
         }
+
+        public void AddCar(Guid id, CarDetail carDetail)
+        {
+            _repositoryJson.AddCar(id, carDetail);
+        }
+
+        public Task AddCarAsync(Guid id, CarDetail carDetail)
+        {
+            return _repositoryJson.AddCarAsync(id, carDetail);
+        }
     }
 }

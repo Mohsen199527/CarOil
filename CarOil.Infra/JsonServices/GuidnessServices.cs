@@ -171,10 +171,11 @@ namespace CarOil.Infra.JsonServices
                 if (Guidnesses.Any(n => n.ID == guidness.ID))
                 {
                     Guidness _guidness = Guidnesses.FirstOrDefault(n => n.ID == guidness.ID)!;
-                    _guidness.Notation = guidness.Notation;
+                    _guidness.Notices = guidness.Notices;
                     _guidness.CurrentDistance = guidness.CurrentDistance;
                     _guidness.NextChange = guidness.NextChange;
                     _guidness.Oil = guidness.Oil;
+                    _guidness.Car = guidness.Car;
                     _guidness.Customer = guidness.Customer;
                     _guidness.FilterReplace = guidness.FilterReplace;
 
@@ -200,10 +201,11 @@ namespace CarOil.Infra.JsonServices
                 if (Guidnesses.Any(n => n.ID == guidness.ID))
                 {
                     Guidness _guidness = Guidnesses.SingleOrDefault(n => n.ID == guidness.ID)!;
-                    _guidness.Notation = guidness.Notation;
+                    _guidness.Notices = guidness.Notices;
                     _guidness.CurrentDistance = guidness.CurrentDistance;
                     _guidness.NextChange = guidness.NextChange;
                     _guidness.Oil = guidness.Oil;
+                    _guidness.Car = guidness.Car;
                     _guidness.Customer = guidness.Customer;
                     _guidness.FilterReplace = guidness.FilterReplace;
                     var jsonObjs = JsonSerializer.Serialize(Guidnesses, new JsonSerializerOptions

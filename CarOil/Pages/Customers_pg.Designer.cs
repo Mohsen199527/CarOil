@@ -29,13 +29,13 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions7 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Customers_pg));
-            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions8 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
-            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions9 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
             DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions1 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Customers_pg));
             DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions2 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
             DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions3 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
+            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions4 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
+            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions5 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
+            DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions windowsuiButtonImageOptions6 = new DevExpress.XtraBars.Docking2010.WindowsUIButtonImageOptions();
             gridControl1 = new CustomControls.CustomGridControl();
             gridView1 = new DevExpress.XtraGrid.Views.Grid.GridView();
             cNo = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -74,6 +74,8 @@
             txtCurrentDistance = new DevExpress.XtraEditors.TextEdit();
             txtChangeIn = new DevExpress.XtraEditors.TextEdit();
             BackButtonUI_Save = new DevExpress.XtraBars.Docking2010.WindowsUIButtonPanel();
+            txtVINCode = new DevExpress.XtraEditors.TextEdit();
+            txtNotions = new DevExpress.XtraEditors.MemoEdit();
             Root = new DevExpress.XtraLayout.LayoutControlGroup();
             layoutControlItem1 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem2 = new DevExpress.XtraLayout.LayoutControlItem();
@@ -90,8 +92,11 @@
             layoutControlItem18 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem20 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem22 = new DevExpress.XtraLayout.LayoutControlItem();
+            lblVINCode = new DevExpress.XtraLayout.LayoutControlItem();
+            lblNotions = new DevExpress.XtraLayout.LayoutControlItem();
             EditCustomerPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             layoutControl2 = new DevExpress.XtraLayout.LayoutControl();
+            btnCarDetailPreview = new DevExpress.XtraEditors.SimpleButton();
             slkpOilEdit = new CustomControls.CustomSearchLookupEdit();
             gridView2 = new DevExpress.XtraGrid.Views.Grid.GridView();
             cOilIDEdit = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -124,6 +129,7 @@
             layoutControlItem13 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem14 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem17 = new DevExpress.XtraLayout.LayoutControlItem();
+            layoutControlItem23 = new DevExpress.XtraLayout.LayoutControlItem();
             GuidnessPage = new DevExpress.XtraBars.Navigation.NavigationPage();
             layoutControl3 = new DevExpress.XtraLayout.LayoutControl();
             gcGuidness = new CustomControls.CustomGridControl();
@@ -150,6 +156,7 @@
             layoutControlItem15 = new DevExpress.XtraLayout.LayoutControlItem();
             layoutControlItem21 = new DevExpress.XtraLayout.LayoutControlItem();
             emptySpaceItem10 = new DevExpress.XtraLayout.EmptySpaceItem();
+            cVINCode_guidness = new DevExpress.XtraGrid.Columns.GridColumn();
             ((System.ComponentModel.ISupportInitialize)gridControl1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)navigationFrame1).BeginInit();
@@ -168,6 +175,8 @@
             ((System.ComponentModel.ISupportInitialize)txtBarcode.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtCurrentDistance.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)txtChangeIn.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtVINCode.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtNotions.Properties).BeginInit();
             ((System.ComponentModel.ISupportInitialize)Root).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem2).BeginInit();
@@ -184,6 +193,8 @@
             ((System.ComponentModel.ISupportInitialize)layoutControlItem18).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem20).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem22).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lblVINCode).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lblNotions).BeginInit();
             EditCustomerPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)layoutControl2).BeginInit();
             layoutControl2.SuspendLayout();
@@ -207,6 +218,7 @@
             ((System.ComponentModel.ISupportInitialize)layoutControlItem13).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem14).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem17).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem23).BeginInit();
             GuidnessPage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)layoutControl3).BeginInit();
             layoutControl3.SuspendLayout();
@@ -230,7 +242,7 @@
             gridControl1.MainView = gridView1;
             gridControl1.Margin = new Padding(3, 2, 3, 2);
             gridControl1.Name = "gridControl1";
-            gridControl1.Size = new Size(628, 549);
+            gridControl1.Size = new Size(670, 750);
             gridControl1.TabIndex = 0;
             gridControl1.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gridView1 });
             // 
@@ -247,6 +259,7 @@
             gridView1.Name = "gridView1";
             gridView1.OptionsBehavior.Editable = false;
             gridView1.OptionsView.AnimationType = DevExpress.XtraGrid.Views.Base.GridAnimationType.AnimateAllContent;
+            gridView1.OptionsView.ShowDetailButtons = false;
             gridView1.OptionsView.ShowGroupPanel = false;
             gridView1.OptionsView.ShowIndicator = false;
             gridView1.PreviewIndent = 0;
@@ -307,8 +320,6 @@
             cCar.FieldName = "Car.FullName";
             cCar.MinWidth = 17;
             cCar.Name = "cCar";
-            cCar.Visible = true;
-            cCar.VisibleIndex = 4;
             cCar.Width = 197;
             // 
             // cCarOil
@@ -317,8 +328,6 @@
             cCarOil.FieldName = "Oil.FullName";
             cCarOil.MinWidth = 17;
             cCarOil.Name = "cCarOil";
-            cCarOil.Visible = true;
-            cCarOil.VisibleIndex = 5;
             cCarOil.Width = 182;
             // 
             // cRegisterDate
@@ -328,7 +337,7 @@
             cRegisterDate.MinWidth = 17;
             cRegisterDate.Name = "cRegisterDate";
             cRegisterDate.Visible = true;
-            cRegisterDate.VisibleIndex = 6;
+            cRegisterDate.VisibleIndex = 4;
             cRegisterDate.Width = 313;
             // 
             // ButtonUI_BottomBar
@@ -336,18 +345,18 @@
             ButtonUI_BottomBar.AppearanceButton.Normal.BackColor = Color.Transparent;
             ButtonUI_BottomBar.AppearanceButton.Normal.Options.UseBackColor = true;
             ButtonUI_BottomBar.BackColor = Color.Transparent;
-            windowsuiButtonImageOptions7.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions7.SvgImage");
-            windowsuiButtonImageOptions8.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions8.SvgImage");
-            windowsuiButtonImageOptions9.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions9.SvgImage");
-            ButtonUI_BottomBar.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions7, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "اضافة زبون", -1, true, null, true, false, true, (short)1, -1, false), new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions8, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "تعديل في بيانات الزبون", -1, true, null, true, false, true, (short)2, -1, false), new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions9, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, false, (short)3, -1, false) });
+            windowsuiButtonImageOptions1.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions1.SvgImage");
+            windowsuiButtonImageOptions2.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions2.SvgImage");
+            windowsuiButtonImageOptions3.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions3.SvgImage");
+            ButtonUI_BottomBar.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions1, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "اضافة زبون", -1, true, null, true, false, true, (short)1, -1, false), new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions2, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "تعديل في بيانات الزبون", -1, true, null, true, false, true, (short)2, -1, false), new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions3, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, false, (short)3, -1, false) });
             ButtonUI_BottomBar.ContentAlignment = ContentAlignment.MiddleRight;
             ButtonUI_BottomBar.Dock = DockStyle.Bottom;
             ButtonUI_BottomBar.ForeColor = Color.DarkOrange;
-            ButtonUI_BottomBar.Location = new Point(0, 549);
+            ButtonUI_BottomBar.Location = new Point(0, 750);
             ButtonUI_BottomBar.Margin = new Padding(3, 2, 3, 2);
             ButtonUI_BottomBar.Name = "ButtonUI_BottomBar";
             ButtonUI_BottomBar.Padding = new Padding(13, 15, 13, 15);
-            ButtonUI_BottomBar.Size = new Size(628, 64);
+            ButtonUI_BottomBar.Size = new Size(670, 64);
             ButtonUI_BottomBar.TabIndex = 1;
             ButtonUI_BottomBar.Text = "windowsuiButtonPanel1";
             ButtonUI_BottomBar.ToolTipController = toolTipController1;
@@ -364,7 +373,7 @@
             navigationFrame1.Name = "navigationFrame1";
             navigationFrame1.Pages.AddRange(new DevExpress.XtraBars.Navigation.NavigationPageBase[] { gridViewPage, AddCustomerPage, EditCustomerPage, GuidnessPage });
             navigationFrame1.SelectedPage = gridViewPage;
-            navigationFrame1.Size = new Size(628, 613);
+            navigationFrame1.Size = new Size(670, 814);
             navigationFrame1.TabIndex = 2;
             navigationFrame1.Text = "navigationFrame1";
             // 
@@ -375,7 +384,7 @@
             gridViewPage.Controls.Add(ButtonUI_BottomBar);
             gridViewPage.Margin = new Padding(3, 2, 3, 2);
             gridViewPage.Name = "gridViewPage";
-            gridViewPage.Size = new Size(628, 613);
+            gridViewPage.Size = new Size(670, 814);
             // 
             // AddCustomerPage
             // 
@@ -383,7 +392,7 @@
             AddCustomerPage.Controls.Add(layoutControl1);
             AddCustomerPage.Margin = new Padding(3, 2, 3, 2);
             AddCustomerPage.Name = "AddCustomerPage";
-            AddCustomerPage.Size = new Size(628, 613);
+            AddCustomerPage.Size = new Size(670, 814);
             // 
             // layoutControl1
             // 
@@ -398,32 +407,34 @@
             layoutControl1.Controls.Add(txtCurrentDistance);
             layoutControl1.Controls.Add(txtChangeIn);
             layoutControl1.Controls.Add(BackButtonUI_Save);
+            layoutControl1.Controls.Add(txtVINCode);
+            layoutControl1.Controls.Add(txtNotions);
             layoutControl1.Dock = DockStyle.Fill;
             layoutControl1.Location = new Point(0, 0);
             layoutControl1.Margin = new Padding(0);
             layoutControl1.Name = "layoutControl1";
             layoutControl1.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl1.Root = Root;
-            layoutControl1.Size = new Size(628, 613);
+            layoutControl1.Size = new Size(670, 814);
             layoutControl1.TabIndex = 0;
             layoutControl1.Text = "layoutControl1";
             // 
             // tglFilterReplace
             // 
-            tglFilterReplace.Location = new Point(62, 481);
-            tglFilterReplace.Margin = new Padding(3, 2, 3, 2);
+            tglFilterReplace.Location = new Point(62, 608);
+            tglFilterReplace.Margin = new Padding(2, 1, 2, 1);
             tglFilterReplace.Name = "tglFilterReplace";
             tglFilterReplace.Properties.OffText = "لم يتم استبدال الفلتر";
             tglFilterReplace.Properties.OnText = "تم استبدال الفلتر";
-            tglFilterReplace.Size = new Size(554, 52);
+            tglFilterReplace.Size = new Size(596, 52);
             tglFilterReplace.StyleController = layoutControl1;
-            tglFilterReplace.TabIndex = 12;
+            tglFilterReplace.TabIndex = 10;
             // 
             // slkpOil
             // 
             slkpOil.DataSource = resources.GetObject("slkpOil.DataSource");
-            slkpOil.Location = new Point(62, 283);
-            slkpOil.Margin = new Padding(2);
+            slkpOil.Location = new Point(62, 347);
+            slkpOil.Margin = new Padding(1);
             slkpOil.Name = "slkpOil";
             slkpOil.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo), new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
             slkpOil.Properties.DataSource = resources.GetObject("slkpOil.Properties.DataSource");
@@ -432,15 +443,15 @@
             slkpOil.Properties.PopupView = searchLookUpEdit2View;
             slkpOil.Properties.ShowClearButton = false;
             slkpOil.Properties.ValueMember = "Object";
-            slkpOil.Size = new Size(380, 62);
+            slkpOil.Size = new Size(422, 62);
             slkpOil.StyleController = layoutControl1;
-            slkpOil.TabIndex = 9;
+            slkpOil.TabIndex = 6;
             // 
             // searchLookUpEdit2View
             // 
             searchLookUpEdit2View.ColumnPanelRowHeight = 0;
             searchLookUpEdit2View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cOilID, cOilMaker, cOilVelocity, cOilChange, cOilBarCode });
-            searchLookUpEdit2View.DetailHeight = 320;
+            searchLookUpEdit2View.DetailHeight = 130;
             searchLookUpEdit2View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
             searchLookUpEdit2View.FooterPanelHeight = 0;
             searchLookUpEdit2View.GroupRowHeight = 0;
@@ -455,60 +466,60 @@
             // 
             cOilID.Caption = "ID";
             cOilID.FieldName = "ID";
-            cOilID.MinWidth = 17;
+            cOilID.MinWidth = 10;
             cOilID.Name = "cOilID";
             cOilID.OptionsColumn.AllowEdit = false;
-            cOilID.Width = 62;
+            cOilID.Width = 37;
             // 
             // cOilMaker
             // 
             cOilMaker.Caption = "الشركة المصنعة";
             cOilMaker.FieldName = "Maker";
-            cOilMaker.MinWidth = 17;
+            cOilMaker.MinWidth = 10;
             cOilMaker.Name = "cOilMaker";
             cOilMaker.OptionsColumn.AllowEdit = false;
             cOilMaker.Visible = true;
             cOilMaker.VisibleIndex = 0;
-            cOilMaker.Width = 62;
+            cOilMaker.Width = 37;
             // 
             // cOilVelocity
             // 
             cOilVelocity.Caption = "اللزوجة";
             cOilVelocity.FieldName = "Velocity";
-            cOilVelocity.MinWidth = 17;
+            cOilVelocity.MinWidth = 10;
             cOilVelocity.Name = "cOilVelocity";
             cOilVelocity.OptionsColumn.AllowEdit = false;
             cOilVelocity.Visible = true;
             cOilVelocity.VisibleIndex = 1;
-            cOilVelocity.Width = 62;
+            cOilVelocity.Width = 37;
             // 
             // cOilChange
             // 
             cOilChange.Caption = "مسافة الاستبدال";
             cOilChange.FieldName = "Change";
-            cOilChange.MinWidth = 17;
+            cOilChange.MinWidth = 10;
             cOilChange.Name = "cOilChange";
             cOilChange.OptionsColumn.AllowEdit = false;
             cOilChange.Visible = true;
             cOilChange.VisibleIndex = 2;
-            cOilChange.Width = 62;
+            cOilChange.Width = 37;
             // 
             // cOilBarCode
             // 
             cOilBarCode.Caption = "باركود";
             cOilBarCode.FieldName = "BarCode";
-            cOilBarCode.MinWidth = 17;
+            cOilBarCode.MinWidth = 10;
             cOilBarCode.Name = "cOilBarCode";
             cOilBarCode.Visible = true;
             cOilBarCode.VisibleIndex = 3;
-            cOilBarCode.Width = 62;
+            cOilBarCode.Width = 37;
             // 
             // slkpCar
             // 
             slkpCar.DataSource = resources.GetObject("slkpCar.DataSource");
             slkpCar.EditValue = "";
-            slkpCar.Location = new Point(62, 217);
-            slkpCar.Margin = new Padding(2);
+            slkpCar.Location = new Point(62, 215);
+            slkpCar.Margin = new Padding(1);
             slkpCar.Name = "slkpCar";
             slkpCar.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo), new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
             slkpCar.Properties.DataSource = resources.GetObject("slkpCar.Properties.DataSource");
@@ -517,15 +528,15 @@
             slkpCar.Properties.PopupView = searchLookUpEdit1View;
             slkpCar.Properties.ShowClearButton = false;
             slkpCar.Properties.ValueMember = "Object";
-            slkpCar.Size = new Size(380, 62);
+            slkpCar.Size = new Size(422, 62);
             slkpCar.StyleController = layoutControl1;
-            slkpCar.TabIndex = 8;
+            slkpCar.TabIndex = 4;
             // 
             // searchLookUpEdit1View
             // 
             searchLookUpEdit1View.ColumnPanelRowHeight = 0;
             searchLookUpEdit1View.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cCarID, cCarMaker, cCarModel, cCarMotor });
-            searchLookUpEdit1View.DetailHeight = 320;
+            searchLookUpEdit1View.DetailHeight = 130;
             searchLookUpEdit1View.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
             searchLookUpEdit1View.FooterPanelHeight = 0;
             searchLookUpEdit1View.GroupRowHeight = 0;
@@ -541,170 +552,193 @@
             // 
             cCarID.Caption = "ID";
             cCarID.FieldName = "ID";
-            cCarID.MinWidth = 17;
+            cCarID.MinWidth = 10;
             cCarID.Name = "cCarID";
-            cCarID.Width = 62;
+            cCarID.Width = 37;
             // 
             // cCarMaker
             // 
             cCarMaker.Caption = "شركة الصنع";
             cCarMaker.FieldName = "Maker";
-            cCarMaker.MinWidth = 17;
+            cCarMaker.MinWidth = 10;
             cCarMaker.Name = "cCarMaker";
             cCarMaker.OptionsColumn.AllowEdit = false;
             cCarMaker.Visible = true;
             cCarMaker.VisibleIndex = 0;
-            cCarMaker.Width = 62;
+            cCarMaker.Width = 37;
             // 
             // cCarModel
             // 
             cCarModel.Caption = "موديل";
             cCarModel.FieldName = "Model";
-            cCarModel.MinWidth = 17;
+            cCarModel.MinWidth = 10;
             cCarModel.Name = "cCarModel";
             cCarModel.OptionsColumn.AllowEdit = false;
             cCarModel.Visible = true;
             cCarModel.VisibleIndex = 1;
-            cCarModel.Width = 62;
+            cCarModel.Width = 37;
             // 
             // cCarMotor
             // 
             cCarMotor.Caption = "محرك";
             cCarMotor.FieldName = "Motor";
-            cCarMotor.MinWidth = 17;
+            cCarMotor.MinWidth = 10;
             cCarMotor.Name = "cCarMotor";
             cCarMotor.OptionsColumn.AllowEdit = false;
             cCarMotor.Visible = true;
             cCarMotor.VisibleIndex = 2;
-            cCarMotor.Width = 62;
+            cCarMotor.Width = 37;
             // 
             // txtCustomerName
             // 
-            txtCustomerName.Location = new Point(62, 85);
+            txtCustomerName.Location = new Point(62, 83);
             txtCustomerName.Margin = new Padding(0);
             txtCustomerName.Name = "txtCustomerName";
-            txtCustomerName.Size = new Size(380, 62);
+            txtCustomerName.Size = new Size(422, 62);
             txtCustomerName.StyleController = layoutControl1;
             txtCustomerName.TabIndex = 2;
             // 
             // txtPhoneNumber
             // 
-            txtPhoneNumber.Location = new Point(62, 151);
+            txtPhoneNumber.Location = new Point(62, 149);
             txtPhoneNumber.Margin = new Padding(0);
             txtPhoneNumber.Name = "txtPhoneNumber";
-            txtPhoneNumber.Size = new Size(380, 62);
+            txtPhoneNumber.Size = new Size(422, 62);
             txtPhoneNumber.StyleController = layoutControl1;
             txtPhoneNumber.TabIndex = 3;
             // 
             // txtBarcode
             // 
-            txtBarcode.Location = new Point(119, 537);
+            txtBarcode.Location = new Point(164, 663);
             txtBarcode.Margin = new Padding(0);
             txtBarcode.Name = "txtBarcode";
             txtBarcode.Properties.AdvancedModeOptions.UseDirectXPaint = DevExpress.Utils.DefaultBoolean.True;
             txtBarcode.Properties.EditValueChangedDelay = 1000;
             txtBarcode.Properties.ReadOnly = true;
-            txtBarcode.Size = new Size(323, 62);
+            txtBarcode.Size = new Size(321, 62);
             txtBarcode.StyleController = layoutControl1;
-            txtBarcode.TabIndex = 5;
+            txtBarcode.TabIndex = 11;
             // 
             // btnSave
             // 
             btnSave.Appearance.BackColor = Color.DarkOrange;
             btnSave.Appearance.Options.UseBackColor = true;
-            btnSave.Location = new Point(62, 603);
+            btnSave.Location = new Point(62, 730);
             btnSave.Margin = new Padding(0);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(97, 56);
+            btnSave.Size = new Size(97, 62);
             btnSave.StyleController = layoutControl1;
-            btnSave.TabIndex = 7;
+            btnSave.TabIndex = 13;
             btnSave.Text = "حفظ";
             // 
             // btnGenerateBarcode
             // 
             btnGenerateBarcode.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
             btnGenerateBarcode.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnGenerateBarcode.ImageOptions.SvgImage");
-            btnGenerateBarcode.Location = new Point(62, 537);
-            btnGenerateBarcode.Margin = new Padding(3, 2, 3, 2);
+            btnGenerateBarcode.Location = new Point(62, 664);
+            btnGenerateBarcode.Margin = new Padding(2, 1, 2, 1);
             btnGenerateBarcode.Name = "btnGenerateBarcode";
-            btnGenerateBarcode.Size = new Size(48, 60);
+            btnGenerateBarcode.Size = new Size(96, 62);
             btnGenerateBarcode.StyleController = layoutControl1;
-            btnGenerateBarcode.TabIndex = 6;
+            btnGenerateBarcode.TabIndex = 12;
             // 
             // txtCurrentDistance
             // 
-            txtCurrentDistance.Location = new Point(62, 349);
-            txtCurrentDistance.Margin = new Padding(2);
+            txtCurrentDistance.Location = new Point(62, 413);
+            txtCurrentDistance.Margin = new Padding(1);
             txtCurrentDistance.Name = "txtCurrentDistance";
-            txtCurrentDistance.Size = new Size(380, 62);
+            txtCurrentDistance.Size = new Size(422, 62);
             txtCurrentDistance.StyleController = layoutControl1;
-            txtCurrentDistance.TabIndex = 10;
+            txtCurrentDistance.TabIndex = 7;
             // 
             // txtChangeIn
             // 
-            txtChangeIn.Location = new Point(62, 415);
-            txtChangeIn.Margin = new Padding(2);
+            txtChangeIn.Location = new Point(62, 479);
+            txtChangeIn.Margin = new Padding(1);
             txtChangeIn.Name = "txtChangeIn";
-            txtChangeIn.Size = new Size(380, 62);
+            txtChangeIn.Size = new Size(422, 62);
             txtChangeIn.StyleController = layoutControl1;
-            txtChangeIn.TabIndex = 11;
+            txtChangeIn.TabIndex = 8;
             // 
             // BackButtonUI_Save
             // 
-            windowsuiButtonImageOptions1.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions1.SvgImage");
-            BackButtonUI_Save.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions1, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
+            windowsuiButtonImageOptions4.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions4.SvgImage");
+            BackButtonUI_Save.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions4, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
             BackButtonUI_Save.ContentAlignment = ContentAlignment.TopLeft;
             BackButtonUI_Save.ForeColor = Color.DarkOrange;
             BackButtonUI_Save.Location = new Point(12, 12);
             BackButtonUI_Save.Margin = new Padding(0);
             BackButtonUI_Save.Name = "BackButtonUI_Save";
             BackButtonUI_Save.Orientation = Orientation.Vertical;
-            BackButtonUI_Save.Size = new Size(46, 135);
+            BackButtonUI_Save.Size = new Size(46, 133);
             BackButtonUI_Save.TabIndex = 0;
+            // 
+            // txtVINCode
+            // 
+            txtVINCode.Location = new Point(62, 281);
+            txtVINCode.Margin = new Padding(2, 1, 2, 1);
+            txtVINCode.Name = "txtVINCode";
+            txtVINCode.Properties.CharacterCasing = CharacterCasing.Upper;
+            txtVINCode.Properties.MaxLength = 17;
+            txtVINCode.Size = new Size(422, 62);
+            txtVINCode.StyleController = layoutControl1;
+            txtVINCode.TabIndex = 5;
+            // 
+            // txtNotions
+            // 
+            txtNotions.Location = new Point(62, 545);
+            txtNotions.Margin = new Padding(2, 1, 2, 1);
+            txtNotions.Name = "txtNotions";
+            txtNotions.Size = new Size(422, 59);
+            txtNotions.StyleController = layoutControl1;
+            txtNotions.TabIndex = 9;
             // 
             // Root
             // 
             Root.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
             Root.GroupBordersVisible = false;
-            Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem1, layoutControlItem2, emptySpaceItem2, layoutControlItem4, emptySpaceItem1, layoutControlItem3, layoutControlItem8, emptySpaceItem3, emptySpaceItem9, layoutControlItem6, layoutControlItem5, layoutControlItem16, layoutControlItem18, layoutControlItem20, layoutControlItem22 });
+            Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem1, layoutControlItem2, emptySpaceItem2, layoutControlItem4, emptySpaceItem1, layoutControlItem3, layoutControlItem8, emptySpaceItem3, emptySpaceItem9, layoutControlItem6, layoutControlItem5, layoutControlItem16, layoutControlItem18, layoutControlItem20, layoutControlItem22, lblVINCode, lblNotions });
             Root.Name = "Root";
-            Root.Size = new Size(628, 681);
+            Root.Size = new Size(670, 814);
             Root.TextVisible = false;
             // 
             // layoutControlItem1
             // 
             layoutControlItem1.Control = txtCustomerName;
-            layoutControlItem1.Location = new Point(50, 73);
+            layoutControlItem1.Location = new Point(50, 71);
             layoutControlItem1.Name = "layoutControlItem1";
-            layoutControlItem1.Size = new Size(558, 66);
+            layoutControlItem1.Size = new Size(600, 66);
             layoutControlItem1.Text = "اسم الزبون";
             layoutControlItem1.TextSize = new Size(162, 32);
             // 
             // layoutControlItem2
             // 
             layoutControlItem2.Control = txtPhoneNumber;
-            layoutControlItem2.Location = new Point(50, 139);
+            layoutControlItem2.Location = new Point(50, 137);
             layoutControlItem2.Name = "layoutControlItem2";
-            layoutControlItem2.Size = new Size(558, 66);
+            layoutControlItem2.Size = new Size(600, 66);
             layoutControlItem2.Text = "رقم الهاتف";
             layoutControlItem2.TextSize = new Size(162, 32);
             // 
             // emptySpaceItem2
             // 
             emptySpaceItem2.AllowHotTrack = false;
-            emptySpaceItem2.Location = new Point(0, 139);
+            emptySpaceItem2.Location = new Point(0, 137);
+            emptySpaceItem2.MaxSize = new Size(50, 0);
+            emptySpaceItem2.MinSize = new Size(50, 24);
             emptySpaceItem2.Name = "emptySpaceItem2";
-            emptySpaceItem2.Size = new Size(50, 522);
+            emptySpaceItem2.Size = new Size(50, 657);
+            emptySpaceItem2.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             emptySpaceItem2.TextSize = new Size(0, 0);
             // 
             // layoutControlItem4
             // 
             layoutControlItem4.Control = btnSave;
-            layoutControlItem4.Location = new Point(50, 591);
-            layoutControlItem4.MaxSize = new Size(101, 60);
-            layoutControlItem4.MinSize = new Size(101, 60);
+            layoutControlItem4.Location = new Point(50, 718);
+            layoutControlItem4.MaxSize = new Size(101, 66);
+            layoutControlItem4.MinSize = new Size(101, 66);
             layoutControlItem4.Name = "layoutControlItem4";
-            layoutControlItem4.Size = new Size(101, 60);
+            layoutControlItem4.Size = new Size(101, 66);
             layoutControlItem4.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem4.TextSize = new Size(0, 0);
             layoutControlItem4.TextVisible = false;
@@ -713,20 +747,20 @@
             // 
             emptySpaceItem1.AllowHotTrack = false;
             emptySpaceItem1.Location = new Point(50, 0);
-            emptySpaceItem1.MaxSize = new Size(0, 73);
-            emptySpaceItem1.MinSize = new Size(22, 73);
+            emptySpaceItem1.MaxSize = new Size(0, 71);
+            emptySpaceItem1.MinSize = new Size(13, 71);
             emptySpaceItem1.Name = "emptySpaceItem1";
-            emptySpaceItem1.Size = new Size(558, 73);
+            emptySpaceItem1.Size = new Size(600, 71);
             emptySpaceItem1.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             emptySpaceItem1.TextSize = new Size(0, 0);
             // 
             // layoutControlItem3
             // 
             layoutControlItem3.Control = txtBarcode;
-            layoutControlItem3.Location = new Point(102, 525);
+            layoutControlItem3.Location = new Point(150, 652);
             layoutControlItem3.Name = "layoutControlItem3";
-            layoutControlItem3.Padding = new DevExpress.XtraLayout.Utils.Padding(7, 2, 2, 2);
-            layoutControlItem3.Size = new Size(506, 66);
+            layoutControlItem3.Padding = new DevExpress.XtraLayout.Utils.Padding(4, 1, 1, 1);
+            layoutControlItem3.Size = new Size(500, 66);
             layoutControlItem3.Text = "باركود";
             layoutControlItem3.TextSize = new Size(162, 32);
             // 
@@ -734,10 +768,9 @@
             // 
             layoutControlItem8.Control = BackButtonUI_Save;
             layoutControlItem8.Location = new Point(0, 0);
-            layoutControlItem8.MaxSize = new Size(50, 0);
-            layoutControlItem8.MinSize = new Size(50, 4);
+            layoutControlItem8.MinSize = new Size(44, 4);
             layoutControlItem8.Name = "layoutControlItem8";
-            layoutControlItem8.Size = new Size(50, 139);
+            layoutControlItem8.Size = new Size(50, 137);
             layoutControlItem8.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem8.TextSize = new Size(0, 0);
             layoutControlItem8.TextVisible = false;
@@ -745,29 +778,29 @@
             // emptySpaceItem3
             // 
             emptySpaceItem3.AllowHotTrack = false;
-            emptySpaceItem3.Location = new Point(151, 591);
-            emptySpaceItem3.MinSize = new Size(43, 8);
+            emptySpaceItem3.Location = new Point(151, 718);
+            emptySpaceItem3.MinSize = new Size(26, 3);
             emptySpaceItem3.Name = "emptySpaceItem3";
-            emptySpaceItem3.Size = new Size(457, 60);
+            emptySpaceItem3.Size = new Size(499, 66);
             emptySpaceItem3.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             emptySpaceItem3.TextSize = new Size(0, 0);
             // 
             // emptySpaceItem9
             // 
             emptySpaceItem9.AllowHotTrack = false;
-            emptySpaceItem9.Location = new Point(50, 651);
+            emptySpaceItem9.Location = new Point(50, 784);
             emptySpaceItem9.Name = "emptySpaceItem9";
-            emptySpaceItem9.Size = new Size(558, 10);
+            emptySpaceItem9.Size = new Size(600, 10);
             emptySpaceItem9.TextSize = new Size(0, 0);
             // 
             // layoutControlItem6
             // 
             layoutControlItem6.Control = btnGenerateBarcode;
-            layoutControlItem6.Location = new Point(50, 525);
-            layoutControlItem6.MaxSize = new Size(52, 64);
-            layoutControlItem6.MinSize = new Size(52, 64);
+            layoutControlItem6.Location = new Point(50, 652);
+            layoutControlItem6.MaxSize = new Size(100, 66);
+            layoutControlItem6.MinSize = new Size(100, 66);
             layoutControlItem6.Name = "layoutControlItem6";
-            layoutControlItem6.Size = new Size(52, 66);
+            layoutControlItem6.Size = new Size(100, 66);
             layoutControlItem6.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem6.TextSize = new Size(0, 0);
             layoutControlItem6.TextVisible = false;
@@ -775,18 +808,18 @@
             // layoutControlItem5
             // 
             layoutControlItem5.Control = slkpCar;
-            layoutControlItem5.Location = new Point(50, 205);
+            layoutControlItem5.Location = new Point(50, 203);
             layoutControlItem5.Name = "layoutControlItem5";
-            layoutControlItem5.Size = new Size(558, 66);
+            layoutControlItem5.Size = new Size(600, 66);
             layoutControlItem5.Text = "السيارة";
             layoutControlItem5.TextSize = new Size(162, 32);
             // 
             // layoutControlItem16
             // 
             layoutControlItem16.Control = slkpOil;
-            layoutControlItem16.Location = new Point(50, 271);
+            layoutControlItem16.Location = new Point(50, 335);
             layoutControlItem16.Name = "layoutControlItem16";
-            layoutControlItem16.Size = new Size(558, 66);
+            layoutControlItem16.Size = new Size(600, 66);
             layoutControlItem16.Text = "الزيت";
             layoutControlItem16.TextSize = new Size(162, 32);
             // 
@@ -794,29 +827,47 @@
             // 
             layoutControlItem18.Control = txtCurrentDistance;
             layoutControlItem18.CustomizationFormText = "المسافة المقطوعة حاليا";
-            layoutControlItem18.Location = new Point(50, 337);
+            layoutControlItem18.Location = new Point(50, 401);
             layoutControlItem18.Name = "layoutControlItem18";
-            layoutControlItem18.Size = new Size(558, 66);
+            layoutControlItem18.Size = new Size(600, 66);
             layoutControlItem18.Text = "المسافة المقطوعة حاليا";
             layoutControlItem18.TextSize = new Size(162, 32);
             // 
             // layoutControlItem20
             // 
             layoutControlItem20.Control = txtChangeIn;
-            layoutControlItem20.Location = new Point(50, 403);
+            layoutControlItem20.Location = new Point(50, 467);
             layoutControlItem20.Name = "layoutControlItem20";
-            layoutControlItem20.Size = new Size(558, 66);
+            layoutControlItem20.Size = new Size(600, 66);
             layoutControlItem20.Text = "الاستبدال عند";
             layoutControlItem20.TextSize = new Size(162, 32);
             // 
             // layoutControlItem22
             // 
             layoutControlItem22.Control = tglFilterReplace;
-            layoutControlItem22.Location = new Point(50, 469);
+            layoutControlItem22.Location = new Point(50, 596);
             layoutControlItem22.Name = "layoutControlItem22";
-            layoutControlItem22.Size = new Size(558, 56);
+            layoutControlItem22.Size = new Size(600, 56);
             layoutControlItem22.TextSize = new Size(0, 0);
             layoutControlItem22.TextVisible = false;
+            // 
+            // lblVINCode
+            // 
+            lblVINCode.Control = txtVINCode;
+            lblVINCode.Location = new Point(50, 269);
+            lblVINCode.Name = "lblVINCode";
+            lblVINCode.Size = new Size(600, 66);
+            lblVINCode.Text = "رقم الهيكل (VIN)";
+            lblVINCode.TextSize = new Size(162, 32);
+            // 
+            // lblNotions
+            // 
+            lblNotions.Control = txtNotions;
+            lblNotions.Location = new Point(50, 533);
+            lblNotions.Name = "lblNotions";
+            lblNotions.Size = new Size(600, 63);
+            lblNotions.Text = "ملاحظات";
+            lblNotions.TextSize = new Size(162, 32);
             // 
             // EditCustomerPage
             // 
@@ -824,10 +875,11 @@
             EditCustomerPage.Controls.Add(layoutControl2);
             EditCustomerPage.Margin = new Padding(3, 2, 3, 2);
             EditCustomerPage.Name = "EditCustomerPage";
-            EditCustomerPage.Size = new Size(628, 613);
+            EditCustomerPage.Size = new Size(670, 814);
             // 
             // layoutControl2
             // 
+            layoutControl2.Controls.Add(btnCarDetailPreview);
             layoutControl2.Controls.Add(slkpOilEdit);
             layoutControl2.Controls.Add(slkpCarEdit);
             layoutControl2.Controls.Add(txtCustomerNameEdit);
@@ -842,25 +894,39 @@
             layoutControl2.Name = "layoutControl2";
             layoutControl2.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl2.Root = layoutControlGroup1;
-            layoutControl2.Size = new Size(628, 613);
+            layoutControl2.Size = new Size(670, 814);
             layoutControl2.TabIndex = 1;
             layoutControl2.Text = "layoutControl2";
+            // 
+            // btnCarDetailPreview
+            // 
+            btnCarDetailPreview.Appearance.BackColor = Color.DarkOrange;
+            btnCarDetailPreview.Appearance.Options.UseBackColor = true;
+            btnCarDetailPreview.Location = new Point(367, 417);
+            btnCarDetailPreview.Margin = new Padding(0);
+            btnCarDetailPreview.MaximumSize = new Size(208, 150);
+            btnCarDetailPreview.MinimumSize = new Size(20, 25);
+            btnCarDetailPreview.Name = "btnCarDetailPreview";
+            btnCarDetailPreview.Size = new Size(208, 54);
+            btnCarDetailPreview.StyleController = layoutControl2;
+            btnCarDetailPreview.TabIndex = 8;
+            btnCarDetailPreview.Text = "عرض السيارات +";
             // 
             // slkpOilEdit
             // 
             slkpOilEdit.DataSource = resources.GetObject("slkpOilEdit.DataSource");
-            slkpOilEdit.Location = new Point(62, 283);
-            slkpOilEdit.Margin = new Padding(2);
+            slkpOilEdit.Location = new Point(62, 281);
+            slkpOilEdit.Margin = new Padding(1);
             slkpOilEdit.Name = "slkpOilEdit";
             slkpOilEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo), new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
             slkpOilEdit.Properties.DataSource = resources.GetObject("slkpOilEdit.Properties.DataSource");
             slkpOilEdit.Properties.DisplayMember = "FullName";
             slkpOilEdit.Properties.NullText = "";
-            slkpOilEdit.Properties.PopupFormMinSize = new Size(0, 273);
+            slkpOilEdit.Properties.PopupFormMinSize = new Size(0, 111);
             slkpOilEdit.Properties.PopupView = gridView2;
             slkpOilEdit.Properties.ShowClearButton = false;
             slkpOilEdit.Properties.ValueMember = "Oil";
-            slkpOilEdit.Size = new Size(467, 62);
+            slkpOilEdit.Size = new Size(509, 62);
             slkpOilEdit.StyleController = layoutControl2;
             slkpOilEdit.TabIndex = 9;
             // 
@@ -868,7 +934,7 @@
             // 
             gridView2.ColumnPanelRowHeight = 0;
             gridView2.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cOilIDEdit, cOilMakerEdit, cOilVelocityEdit, cOilChangeEdit, cOilBarCodeEdit });
-            gridView2.DetailHeight = 320;
+            gridView2.DetailHeight = 130;
             gridView2.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
             gridView2.FooterPanelHeight = 0;
             gridView2.GroupRowHeight = 0;
@@ -883,60 +949,60 @@
             // 
             cOilIDEdit.Caption = "ID";
             cOilIDEdit.FieldName = "ID";
-            cOilIDEdit.MinWidth = 17;
+            cOilIDEdit.MinWidth = 10;
             cOilIDEdit.Name = "cOilIDEdit";
             cOilIDEdit.OptionsColumn.AllowEdit = false;
-            cOilIDEdit.Width = 62;
+            cOilIDEdit.Width = 37;
             // 
             // cOilMakerEdit
             // 
             cOilMakerEdit.Caption = "الشركة المصنعة";
             cOilMakerEdit.FieldName = "Maker";
-            cOilMakerEdit.MinWidth = 17;
+            cOilMakerEdit.MinWidth = 10;
             cOilMakerEdit.Name = "cOilMakerEdit";
             cOilMakerEdit.OptionsColumn.AllowEdit = false;
             cOilMakerEdit.Visible = true;
             cOilMakerEdit.VisibleIndex = 0;
-            cOilMakerEdit.Width = 62;
+            cOilMakerEdit.Width = 37;
             // 
             // cOilVelocityEdit
             // 
             cOilVelocityEdit.Caption = "اللزوجة";
             cOilVelocityEdit.FieldName = "Velocity";
-            cOilVelocityEdit.MinWidth = 17;
+            cOilVelocityEdit.MinWidth = 10;
             cOilVelocityEdit.Name = "cOilVelocityEdit";
             cOilVelocityEdit.OptionsColumn.AllowEdit = false;
             cOilVelocityEdit.Visible = true;
             cOilVelocityEdit.VisibleIndex = 1;
-            cOilVelocityEdit.Width = 62;
+            cOilVelocityEdit.Width = 37;
             // 
             // cOilChangeEdit
             // 
             cOilChangeEdit.Caption = "مسافة الاستبدال";
             cOilChangeEdit.FieldName = "Change";
-            cOilChangeEdit.MinWidth = 17;
+            cOilChangeEdit.MinWidth = 10;
             cOilChangeEdit.Name = "cOilChangeEdit";
             cOilChangeEdit.OptionsColumn.AllowEdit = false;
             cOilChangeEdit.Visible = true;
             cOilChangeEdit.VisibleIndex = 2;
-            cOilChangeEdit.Width = 62;
+            cOilChangeEdit.Width = 37;
             // 
             // cOilBarCodeEdit
             // 
             cOilBarCodeEdit.Caption = "باركود";
             cOilBarCodeEdit.FieldName = "BarCode";
-            cOilBarCodeEdit.MinWidth = 17;
+            cOilBarCodeEdit.MinWidth = 10;
             cOilBarCodeEdit.Name = "cOilBarCodeEdit";
             cOilBarCodeEdit.Visible = true;
             cOilBarCodeEdit.VisibleIndex = 3;
-            cOilBarCodeEdit.Width = 62;
+            cOilBarCodeEdit.Width = 37;
             // 
             // slkpCarEdit
             // 
             slkpCarEdit.DataSource = resources.GetObject("slkpCarEdit.DataSource");
             slkpCarEdit.EditValue = "";
-            slkpCarEdit.Location = new Point(62, 217);
-            slkpCarEdit.Margin = new Padding(2);
+            slkpCarEdit.Location = new Point(62, 215);
+            slkpCarEdit.Margin = new Padding(1);
             slkpCarEdit.Name = "slkpCarEdit";
             slkpCarEdit.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo), new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Plus) });
             slkpCarEdit.Properties.DataSource = resources.GetObject("slkpCarEdit.Properties.DataSource");
@@ -945,7 +1011,7 @@
             slkpCarEdit.Properties.PopupView = gridView3;
             slkpCarEdit.Properties.ShowClearButton = false;
             slkpCarEdit.Properties.ValueMember = "Car";
-            slkpCarEdit.Size = new Size(467, 62);
+            slkpCarEdit.Size = new Size(509, 62);
             slkpCarEdit.StyleController = layoutControl2;
             slkpCarEdit.TabIndex = 8;
             // 
@@ -953,11 +1019,12 @@
             // 
             gridView3.ColumnPanelRowHeight = 0;
             gridView3.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cCarIDEdit, cCarNameEdit, cCarModelEdit, cCarMotorEdit });
-            gridView3.DetailHeight = 320;
+            gridView3.DetailHeight = 130;
             gridView3.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFocus;
             gridView3.FooterPanelHeight = 0;
             gridView3.GroupRowHeight = 0;
             gridView3.Name = "gridView3";
+            gridView3.OptionsNavigation.UseTabKey = false;
             gridView3.OptionsSelection.EnableAppearanceFocusedCell = false;
             gridView3.OptionsView.ShowGroupPanel = false;
             gridView3.OptionsView.ShowIndicator = false;
@@ -968,70 +1035,70 @@
             // 
             cCarIDEdit.Caption = "ID";
             cCarIDEdit.FieldName = "ID";
-            cCarIDEdit.MinWidth = 17;
+            cCarIDEdit.MinWidth = 10;
             cCarIDEdit.Name = "cCarIDEdit";
-            cCarIDEdit.Width = 62;
+            cCarIDEdit.Width = 37;
             // 
             // cCarNameEdit
             // 
             cCarNameEdit.Caption = "الشركة المصنعة";
             cCarNameEdit.FieldName = "Maker";
-            cCarNameEdit.MinWidth = 17;
+            cCarNameEdit.MinWidth = 10;
             cCarNameEdit.Name = "cCarNameEdit";
             cCarNameEdit.OptionsColumn.AllowEdit = false;
             cCarNameEdit.Visible = true;
             cCarNameEdit.VisibleIndex = 0;
-            cCarNameEdit.Width = 62;
+            cCarNameEdit.Width = 37;
             // 
             // cCarModelEdit
             // 
             cCarModelEdit.Caption = "موديل";
             cCarModelEdit.FieldName = "Model";
-            cCarModelEdit.MinWidth = 17;
+            cCarModelEdit.MinWidth = 10;
             cCarModelEdit.Name = "cCarModelEdit";
             cCarModelEdit.OptionsColumn.AllowEdit = false;
             cCarModelEdit.Visible = true;
             cCarModelEdit.VisibleIndex = 1;
-            cCarModelEdit.Width = 62;
+            cCarModelEdit.Width = 37;
             // 
             // cCarMotorEdit
             // 
             cCarMotorEdit.Caption = "محرك";
             cCarMotorEdit.FieldName = "Motor";
-            cCarMotorEdit.MinWidth = 17;
+            cCarMotorEdit.MinWidth = 10;
             cCarMotorEdit.Name = "cCarMotorEdit";
             cCarMotorEdit.OptionsColumn.AllowEdit = false;
             cCarMotorEdit.Visible = true;
             cCarMotorEdit.VisibleIndex = 2;
-            cCarMotorEdit.Width = 62;
+            cCarMotorEdit.Width = 37;
             // 
             // txtCustomerNameEdit
             // 
-            txtCustomerNameEdit.Location = new Point(62, 85);
+            txtCustomerNameEdit.Location = new Point(62, 83);
             txtCustomerNameEdit.Margin = new Padding(0);
             txtCustomerNameEdit.Name = "txtCustomerNameEdit";
-            txtCustomerNameEdit.Size = new Size(467, 62);
+            txtCustomerNameEdit.Size = new Size(509, 62);
             txtCustomerNameEdit.StyleController = layoutControl2;
             txtCustomerNameEdit.TabIndex = 2;
             // 
             // txtPnumberEdit
             // 
-            txtPnumberEdit.Location = new Point(62, 151);
+            txtPnumberEdit.Location = new Point(62, 149);
             txtPnumberEdit.Margin = new Padding(0);
             txtPnumberEdit.Name = "txtPnumberEdit";
-            txtPnumberEdit.Size = new Size(467, 62);
+            txtPnumberEdit.Size = new Size(509, 62);
             txtPnumberEdit.StyleController = layoutControl2;
             txtPnumberEdit.TabIndex = 3;
             // 
             // txtBarCodeEdit
             // 
-            txtBarCodeEdit.Location = new Point(119, 349);
+            txtBarCodeEdit.Location = new Point(164, 346);
             txtBarCodeEdit.Margin = new Padding(0);
             txtBarCodeEdit.Name = "txtBarCodeEdit";
             txtBarCodeEdit.Properties.AdvancedModeOptions.UseDirectXPaint = DevExpress.Utils.DefaultBoolean.True;
             txtBarCodeEdit.Properties.EditValueChangedDelay = 1000;
             txtBarCodeEdit.Properties.ReadOnly = true;
-            txtBarCodeEdit.Size = new Size(410, 62);
+            txtBarCodeEdit.Size = new Size(408, 62);
             txtBarCodeEdit.StyleController = layoutControl2;
             txtBarCodeEdit.TabIndex = 5;
             // 
@@ -1039,10 +1106,10 @@
             // 
             btnModify.Appearance.BackColor = Color.DarkOrange;
             btnModify.Appearance.Options.UseBackColor = true;
-            btnModify.Location = new Point(62, 415);
+            btnModify.Location = new Point(62, 479);
             btnModify.Margin = new Padding(0);
             btnModify.Name = "btnModify";
-            btnModify.Size = new Size(102, 56);
+            btnModify.Size = new Size(104, 62);
             btnModify.StyleController = layoutControl2;
             btnModify.TabIndex = 7;
             btnModify.Text = "تعديل";
@@ -1051,69 +1118,72 @@
             // 
             btnGenerateBarCodeEdit.ImageOptions.Location = DevExpress.XtraEditors.ImageLocation.MiddleCenter;
             btnGenerateBarCodeEdit.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnGenerateBarCodeEdit.ImageOptions.SvgImage");
-            btnGenerateBarCodeEdit.Location = new Point(62, 349);
-            btnGenerateBarCodeEdit.Margin = new Padding(3, 2, 3, 2);
+            btnGenerateBarCodeEdit.Location = new Point(62, 347);
+            btnGenerateBarCodeEdit.Margin = new Padding(2, 1, 2, 1);
             btnGenerateBarCodeEdit.Name = "btnGenerateBarCodeEdit";
-            btnGenerateBarCodeEdit.Size = new Size(48, 60);
+            btnGenerateBarCodeEdit.Size = new Size(96, 62);
             btnGenerateBarCodeEdit.StyleController = layoutControl2;
             btnGenerateBarCodeEdit.TabIndex = 6;
             // 
             // BackButtonUI_Edit
             // 
-            windowsuiButtonImageOptions2.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions2.SvgImage");
-            BackButtonUI_Edit.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions2, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
+            windowsuiButtonImageOptions5.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions5.SvgImage");
+            BackButtonUI_Edit.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions5, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
             BackButtonUI_Edit.ContentAlignment = ContentAlignment.TopLeft;
             BackButtonUI_Edit.ForeColor = Color.DarkOrange;
             BackButtonUI_Edit.Location = new Point(12, 12);
             BackButtonUI_Edit.Margin = new Padding(0);
             BackButtonUI_Edit.Name = "BackButtonUI_Edit";
             BackButtonUI_Edit.Orientation = Orientation.Vertical;
-            BackButtonUI_Edit.Size = new Size(46, 135);
+            BackButtonUI_Edit.Size = new Size(46, 133);
             BackButtonUI_Edit.TabIndex = 0;
             // 
             // layoutControlGroup1
             // 
             layoutControlGroup1.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
             layoutControlGroup1.GroupBordersVisible = false;
-            layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem7, layoutControlItem9, emptySpaceItem5, layoutControlItem10, emptySpaceItem6, layoutControlItem11, layoutControlItem12, emptySpaceItem7, emptySpaceItem8, layoutControlItem13, layoutControlItem14, layoutControlItem17 });
+            layoutControlGroup1.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem7, layoutControlItem9, emptySpaceItem5, layoutControlItem10, emptySpaceItem6, layoutControlItem11, layoutControlItem12, emptySpaceItem7, emptySpaceItem8, layoutControlItem13, layoutControlItem14, layoutControlItem17, layoutControlItem23 });
             layoutControlGroup1.Name = "Root";
-            layoutControlGroup1.Size = new Size(628, 613);
+            layoutControlGroup1.Size = new Size(670, 814);
             layoutControlGroup1.TextVisible = false;
             // 
             // layoutControlItem7
             // 
             layoutControlItem7.Control = txtCustomerNameEdit;
-            layoutControlItem7.Location = new Point(50, 73);
+            layoutControlItem7.Location = new Point(50, 71);
             layoutControlItem7.Name = "layoutControlItem1";
-            layoutControlItem7.Size = new Size(558, 66);
+            layoutControlItem7.Size = new Size(600, 66);
             layoutControlItem7.Text = "اسم الزبون";
             layoutControlItem7.TextSize = new Size(75, 32);
             // 
             // layoutControlItem9
             // 
             layoutControlItem9.Control = txtPnumberEdit;
-            layoutControlItem9.Location = new Point(50, 139);
+            layoutControlItem9.Location = new Point(50, 137);
             layoutControlItem9.Name = "layoutControlItem2";
-            layoutControlItem9.Size = new Size(558, 66);
+            layoutControlItem9.Size = new Size(600, 66);
             layoutControlItem9.Text = "رقم الهاتف";
             layoutControlItem9.TextSize = new Size(75, 32);
             // 
             // emptySpaceItem5
             // 
             emptySpaceItem5.AllowHotTrack = false;
-            emptySpaceItem5.Location = new Point(0, 139);
+            emptySpaceItem5.Location = new Point(0, 137);
+            emptySpaceItem5.MaxSize = new Size(50, 0);
+            emptySpaceItem5.MinSize = new Size(50, 24);
             emptySpaceItem5.Name = "emptySpaceItem2";
-            emptySpaceItem5.Size = new Size(50, 454);
+            emptySpaceItem5.Size = new Size(50, 657);
+            emptySpaceItem5.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             emptySpaceItem5.TextSize = new Size(0, 0);
             // 
             // layoutControlItem10
             // 
             layoutControlItem10.Control = btnModify;
-            layoutControlItem10.Location = new Point(50, 403);
-            layoutControlItem10.MaxSize = new Size(106, 60);
-            layoutControlItem10.MinSize = new Size(106, 60);
+            layoutControlItem10.Location = new Point(50, 467);
+            layoutControlItem10.MaxSize = new Size(108, 66);
+            layoutControlItem10.MinSize = new Size(108, 66);
             layoutControlItem10.Name = "layoutControlItem4";
-            layoutControlItem10.Size = new Size(106, 60);
+            layoutControlItem10.Size = new Size(108, 66);
             layoutControlItem10.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem10.TextSize = new Size(0, 0);
             layoutControlItem10.TextVisible = false;
@@ -1122,20 +1192,20 @@
             // 
             emptySpaceItem6.AllowHotTrack = false;
             emptySpaceItem6.Location = new Point(50, 0);
-            emptySpaceItem6.MaxSize = new Size(0, 73);
-            emptySpaceItem6.MinSize = new Size(22, 73);
+            emptySpaceItem6.MaxSize = new Size(0, 71);
+            emptySpaceItem6.MinSize = new Size(13, 71);
             emptySpaceItem6.Name = "emptySpaceItem1";
-            emptySpaceItem6.Size = new Size(558, 73);
+            emptySpaceItem6.Size = new Size(600, 71);
             emptySpaceItem6.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             emptySpaceItem6.TextSize = new Size(0, 0);
             // 
             // layoutControlItem11
             // 
             layoutControlItem11.Control = txtBarCodeEdit;
-            layoutControlItem11.Location = new Point(102, 337);
+            layoutControlItem11.Location = new Point(150, 335);
             layoutControlItem11.Name = "layoutControlItem3";
-            layoutControlItem11.Padding = new DevExpress.XtraLayout.Utils.Padding(7, 2, 2, 2);
-            layoutControlItem11.Size = new Size(506, 66);
+            layoutControlItem11.Padding = new DevExpress.XtraLayout.Utils.Padding(4, 1, 1, 1);
+            layoutControlItem11.Size = new Size(500, 66);
             layoutControlItem11.Text = "باركود";
             layoutControlItem11.TextSize = new Size(75, 32);
             // 
@@ -1143,10 +1213,9 @@
             // 
             layoutControlItem12.Control = BackButtonUI_Edit;
             layoutControlItem12.Location = new Point(0, 0);
-            layoutControlItem12.MaxSize = new Size(50, 0);
-            layoutControlItem12.MinSize = new Size(50, 4);
+            layoutControlItem12.MinSize = new Size(44, 4);
             layoutControlItem12.Name = "layoutControlItem8";
-            layoutControlItem12.Size = new Size(50, 139);
+            layoutControlItem12.Size = new Size(50, 137);
             layoutControlItem12.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem12.TextSize = new Size(0, 0);
             layoutControlItem12.TextVisible = false;
@@ -1154,29 +1223,29 @@
             // emptySpaceItem7
             // 
             emptySpaceItem7.AllowHotTrack = false;
-            emptySpaceItem7.Location = new Point(156, 403);
-            emptySpaceItem7.MinSize = new Size(43, 8);
+            emptySpaceItem7.Location = new Point(158, 467);
+            emptySpaceItem7.MinSize = new Size(26, 3);
             emptySpaceItem7.Name = "emptySpaceItem3";
-            emptySpaceItem7.Size = new Size(452, 60);
+            emptySpaceItem7.Size = new Size(492, 66);
             emptySpaceItem7.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             emptySpaceItem7.TextSize = new Size(0, 0);
             // 
             // emptySpaceItem8
             // 
             emptySpaceItem8.AllowHotTrack = false;
-            emptySpaceItem8.Location = new Point(50, 463);
+            emptySpaceItem8.Location = new Point(50, 533);
             emptySpaceItem8.Name = "emptySpaceItem9";
-            emptySpaceItem8.Size = new Size(558, 130);
+            emptySpaceItem8.Size = new Size(600, 261);
             emptySpaceItem8.TextSize = new Size(0, 0);
             // 
             // layoutControlItem13
             // 
             layoutControlItem13.Control = btnGenerateBarCodeEdit;
-            layoutControlItem13.Location = new Point(50, 337);
-            layoutControlItem13.MaxSize = new Size(52, 64);
-            layoutControlItem13.MinSize = new Size(52, 64);
+            layoutControlItem13.Location = new Point(50, 335);
+            layoutControlItem13.MaxSize = new Size(100, 66);
+            layoutControlItem13.MinSize = new Size(100, 66);
             layoutControlItem13.Name = "layoutControlItem6";
-            layoutControlItem13.Size = new Size(52, 66);
+            layoutControlItem13.Size = new Size(100, 66);
             layoutControlItem13.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem13.TextSize = new Size(0, 0);
             layoutControlItem13.TextVisible = false;
@@ -1184,20 +1253,37 @@
             // layoutControlItem14
             // 
             layoutControlItem14.Control = slkpCarEdit;
-            layoutControlItem14.Location = new Point(50, 205);
+            layoutControlItem14.Location = new Point(50, 203);
             layoutControlItem14.Name = "layoutControlItem5";
-            layoutControlItem14.Size = new Size(558, 66);
+            layoutControlItem14.Size = new Size(600, 66);
             layoutControlItem14.Text = "السيارة";
             layoutControlItem14.TextSize = new Size(75, 32);
+            layoutControlItem14.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
             // 
             // layoutControlItem17
             // 
             layoutControlItem17.Control = slkpOilEdit;
-            layoutControlItem17.Location = new Point(50, 271);
+            layoutControlItem17.Location = new Point(50, 269);
             layoutControlItem17.Name = "layoutControlItem16";
-            layoutControlItem17.Size = new Size(558, 66);
+            layoutControlItem17.Size = new Size(600, 66);
             layoutControlItem17.Text = "الزيت";
             layoutControlItem17.TextSize = new Size(75, 32);
+            layoutControlItem17.Visibility = DevExpress.XtraLayout.Utils.LayoutVisibility.Never;
+            // 
+            // layoutControlItem23
+            // 
+            layoutControlItem23.ContentHorzAlignment = DevExpress.Utils.HorzAlignment.Near;
+            layoutControlItem23.ContentVertAlignment = DevExpress.Utils.VertAlignment.Center;
+            layoutControlItem23.Control = btnCarDetailPreview;
+            layoutControlItem23.Location = new Point(50, 401);
+            layoutControlItem23.MaxSize = new Size(0, 66);
+            layoutControlItem23.MinSize = new Size(322, 66);
+            layoutControlItem23.Name = "layoutControlItem23";
+            layoutControlItem23.Padding = new DevExpress.XtraLayout.Utils.Padding(60, 85, 6, 6);
+            layoutControlItem23.Size = new Size(600, 66);
+            layoutControlItem23.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
+            layoutControlItem23.TextSize = new Size(0, 0);
+            layoutControlItem23.TextVisible = false;
             // 
             // GuidnessPage
             // 
@@ -1205,7 +1291,7 @@
             GuidnessPage.Controls.Add(layoutControl3);
             GuidnessPage.Margin = new Padding(2);
             GuidnessPage.Name = "GuidnessPage";
-            GuidnessPage.Size = new Size(628, 613);
+            GuidnessPage.Size = new Size(670, 814);
             // 
             // layoutControl3
             // 
@@ -1218,19 +1304,19 @@
             layoutControl3.Name = "layoutControl3";
             layoutControl3.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl3.Root = layoutControlGroup2;
-            layoutControl3.Size = new Size(628, 613);
+            layoutControl3.Size = new Size(670, 814);
             layoutControl3.TabIndex = 2;
             layoutControl3.Text = "layoutControl3";
             // 
             // gcGuidness
             // 
-            gcGuidness.EmbeddedNavigator.Margin = new Padding(2, 0, 2, 0);
+            gcGuidness.EmbeddedNavigator.Margin = new Padding(1, 0, 1, 0);
             gcGuidness.Location = new Point(62, 12);
             gcGuidness.MainView = gvGuidness;
-            gcGuidness.Margin = new Padding(3, 2, 3, 2);
+            gcGuidness.Margin = new Padding(2, 1, 2, 1);
             gcGuidness.Name = "gcGuidness";
             gcGuidness.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repoBtnPrint, repotglFilterReplace });
-            gcGuidness.Size = new Size(554, 523);
+            gcGuidness.Size = new Size(596, 724);
             gcGuidness.TabIndex = 0;
             gcGuidness.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvGuidness });
             // 
@@ -1241,8 +1327,8 @@
             gvGuidness.Appearance.SelectedRow.Options.UseTextOptions = true;
             gvGuidness.Appearance.SelectedRow.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Center;
             gvGuidness.ColumnPanelRowHeight = 0;
-            gvGuidness.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cNo_Guidness, gridColumn1, gridColumn2, cBarcodeView, cGuidnessCustomerCar, cOil, cCurrentDistance, cNextChange, cFilterReplace, cNotation, cBarCodeGuidness, cRegisterDateGuidness });
-            gvGuidness.DetailHeight = 320;
+            gvGuidness.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { cNo_Guidness, gridColumn1, gridColumn2, cBarcodeView, cGuidnessCustomerCar, cVINCode_guidness, cOil, cCurrentDistance, cNextChange, cFilterReplace, cNotation, cBarCodeGuidness, cRegisterDateGuidness });
+            gvGuidness.DetailHeight = 130;
             gvGuidness.FocusRectStyle = DevExpress.XtraGrid.Views.Grid.DrawFocusRectStyle.RowFullFocus;
             gvGuidness.FooterPanelHeight = 0;
             gvGuidness.GridControl = gcGuidness;
@@ -1260,95 +1346,97 @@
             // 
             // cNo_Guidness
             // 
+            cNo_Guidness.MinWidth = 12;
             cNo_Guidness.Name = "cNo_Guidness";
             cNo_Guidness.Tag = "cNo";
             cNo_Guidness.UnboundDataType = typeof(int);
             cNo_Guidness.Visible = true;
             cNo_Guidness.VisibleIndex = 0;
+            cNo_Guidness.Width = 45;
             // 
             // gridColumn1
             // 
             gridColumn1.Caption = "ID";
             gridColumn1.FieldName = "ID";
-            gridColumn1.MinWidth = 17;
+            gridColumn1.MinWidth = 10;
             gridColumn1.Name = "gridColumn1";
-            gridColumn1.Width = 62;
+            gridColumn1.Width = 37;
             // 
             // gridColumn2
             // 
             gridColumn2.Caption = "اسم الزبون";
             gridColumn2.FieldName = "Customer.Name";
-            gridColumn2.MinWidth = 17;
+            gridColumn2.MinWidth = 10;
             gridColumn2.Name = "gridColumn2";
             gridColumn2.OptionsColumn.AllowEdit = false;
             gridColumn2.Visible = true;
             gridColumn2.VisibleIndex = 1;
-            gridColumn2.Width = 282;
+            gridColumn2.Width = 169;
             // 
             // cBarcodeView
             // 
             cBarcodeView.Caption = "باركود";
             cBarcodeView.FieldName = "Customer.BarCode";
-            cBarcodeView.MinWidth = 17;
+            cBarcodeView.MinWidth = 10;
             cBarcodeView.Name = "cBarcodeView";
             cBarcodeView.Visible = true;
             cBarcodeView.VisibleIndex = 2;
-            cBarcodeView.Width = 168;
+            cBarcodeView.Width = 101;
             // 
             // cGuidnessCustomerCar
             // 
             cGuidnessCustomerCar.Caption = "السيارة";
-            cGuidnessCustomerCar.FieldName = "Customer.Car.FullName";
-            cGuidnessCustomerCar.MinWidth = 17;
+            cGuidnessCustomerCar.FieldName = "Car.FullName";
+            cGuidnessCustomerCar.MinWidth = 10;
             cGuidnessCustomerCar.Name = "cGuidnessCustomerCar";
             cGuidnessCustomerCar.Visible = true;
             cGuidnessCustomerCar.VisibleIndex = 3;
-            cGuidnessCustomerCar.Width = 163;
+            cGuidnessCustomerCar.Width = 98;
             // 
             // cOil
             // 
             cOil.Caption = "الزيت";
-            cOil.FieldName = "Customer.Oil.FullName";
-            cOil.MinWidth = 17;
+            cOil.FieldName = "Oil.FullName";
+            cOil.MinWidth = 10;
             cOil.Name = "cOil";
             cOil.OptionsColumn.AllowEdit = false;
             cOil.Visible = true;
-            cOil.VisibleIndex = 4;
-            cOil.Width = 177;
+            cOil.VisibleIndex = 5;
+            cOil.Width = 106;
             // 
             // cCurrentDistance
             // 
             cCurrentDistance.Caption = "المسافة المقطوعة";
             cCurrentDistance.FieldName = "CurrentDistance";
-            cCurrentDistance.MinWidth = 17;
+            cCurrentDistance.MinWidth = 10;
             cCurrentDistance.Name = "cCurrentDistance";
             cCurrentDistance.OptionsColumn.AllowEdit = false;
             cCurrentDistance.Visible = true;
-            cCurrentDistance.VisibleIndex = 5;
-            cCurrentDistance.Width = 163;
+            cCurrentDistance.VisibleIndex = 6;
+            cCurrentDistance.Width = 98;
             // 
             // cNextChange
             // 
             cNextChange.Caption = "التغيير عند";
             cNextChange.FieldName = "NextChange";
-            cNextChange.MinWidth = 17;
+            cNextChange.MinWidth = 10;
             cNextChange.Name = "cNextChange";
             cNextChange.OptionsColumn.AllowEdit = false;
             cNextChange.Visible = true;
-            cNextChange.VisibleIndex = 6;
-            cNextChange.Width = 112;
+            cNextChange.VisibleIndex = 7;
+            cNextChange.Width = 67;
             // 
             // cFilterReplace
             // 
             cFilterReplace.Caption = "الفلتر";
             cFilterReplace.ColumnEdit = repotglFilterReplace;
             cFilterReplace.FieldName = "FilterReplace";
-            cFilterReplace.MinWidth = 17;
+            cFilterReplace.MinWidth = 10;
             cFilterReplace.Name = "cFilterReplace";
             cFilterReplace.OptionsColumn.AllowEdit = false;
             cFilterReplace.Visible = true;
-            cFilterReplace.VisibleIndex = 7;
-            cFilterReplace.Width = 122;
+            cFilterReplace.VisibleIndex = 8;
+            cFilterReplace.Width = 73;
             // 
             // repotglFilterReplace
             // 
@@ -1361,30 +1449,30 @@
             // 
             cNotation.Caption = "ملاحظة";
             cNotation.FieldName = "Notation";
-            cNotation.MinWidth = 17;
+            cNotation.MinWidth = 10;
             cNotation.Name = "cNotation";
             cNotation.OptionsColumn.AllowEdit = false;
-            cNotation.Width = 85;
+            cNotation.Width = 51;
             // 
             // cBarCodeGuidness
             // 
             cBarCodeGuidness.Caption = "باركود الاستبدال";
             cBarCodeGuidness.FieldName = "BarCode";
-            cBarCodeGuidness.MinWidth = 17;
+            cBarCodeGuidness.MinWidth = 10;
             cBarCodeGuidness.Name = "cBarCodeGuidness";
             cBarCodeGuidness.Visible = true;
-            cBarCodeGuidness.VisibleIndex = 8;
-            cBarCodeGuidness.Width = 142;
+            cBarCodeGuidness.VisibleIndex = 9;
+            cBarCodeGuidness.Width = 85;
             // 
             // cRegisterDateGuidness
             // 
             cRegisterDateGuidness.Caption = "تاريخ التسجيل";
             cRegisterDateGuidness.FieldName = "RegisterDate";
-            cRegisterDateGuidness.MinWidth = 17;
+            cRegisterDateGuidness.MinWidth = 10;
             cRegisterDateGuidness.Name = "cRegisterDateGuidness";
             cRegisterDateGuidness.Visible = true;
-            cRegisterDateGuidness.VisibleIndex = 9;
-            cRegisterDateGuidness.Width = 150;
+            cRegisterDateGuidness.VisibleIndex = 10;
+            cRegisterDateGuidness.Width = 90;
             // 
             // repoBtnPrint
             // 
@@ -1400,25 +1488,25 @@
             // 
             btnNewChange.Appearance.BackColor = Color.DarkOrange;
             btnNewChange.Appearance.Options.UseBackColor = true;
-            btnNewChange.Location = new Point(62, 539);
-            btnNewChange.Margin = new Padding(2);
+            btnNewChange.Location = new Point(62, 740);
+            btnNewChange.Margin = new Padding(1);
             btnNewChange.Name = "btnNewChange";
-            btnNewChange.Size = new Size(116, 62);
+            btnNewChange.Size = new Size(112, 62);
             btnNewChange.StyleController = layoutControl3;
             btnNewChange.TabIndex = 3;
             btnNewChange.Text = "جديد +";
             // 
             // BackButtonUI_Guidness
             // 
-            windowsuiButtonImageOptions3.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions3.SvgImage");
-            BackButtonUI_Guidness.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions3, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
+            windowsuiButtonImageOptions6.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("windowsuiButtonImageOptions6.SvgImage");
+            BackButtonUI_Guidness.Buttons.AddRange(new DevExpress.XtraEditors.ButtonPanel.IBaseButton[] { new DevExpress.XtraBars.Docking2010.WindowsUIButton("", true, windowsuiButtonImageOptions6, DevExpress.XtraBars.Docking2010.ButtonStyle.PushButton, "", -1, true, null, true, false, true, null, -1, false) });
             BackButtonUI_Guidness.ContentAlignment = ContentAlignment.TopLeft;
             BackButtonUI_Guidness.ForeColor = Color.DarkOrange;
             BackButtonUI_Guidness.Location = new Point(12, 12);
             BackButtonUI_Guidness.Margin = new Padding(0);
             BackButtonUI_Guidness.Name = "BackButtonUI_Guidness";
             BackButtonUI_Guidness.Orientation = Orientation.Vertical;
-            BackButtonUI_Guidness.Size = new Size(46, 162);
+            BackButtonUI_Guidness.Size = new Size(46, 221);
             BackButtonUI_Guidness.TabIndex = 2;
             // 
             // layoutControlGroup2
@@ -1427,15 +1515,17 @@
             layoutControlGroup2.GroupBordersVisible = false;
             layoutControlGroup2.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { emptySpaceItem4, layoutControlItem19, layoutControlItem15, layoutControlItem21, emptySpaceItem10 });
             layoutControlGroup2.Name = "Root";
-            layoutControlGroup2.Size = new Size(628, 613);
+            layoutControlGroup2.Size = new Size(670, 814);
             layoutControlGroup2.TextVisible = false;
             // 
             // emptySpaceItem4
             // 
             emptySpaceItem4.AllowHotTrack = false;
-            emptySpaceItem4.Location = new Point(0, 166);
+            emptySpaceItem4.Location = new Point(0, 225);
+            emptySpaceItem4.MinSize = new Size(50, 10);
             emptySpaceItem4.Name = "emptySpaceItem2";
-            emptySpaceItem4.Size = new Size(50, 427);
+            emptySpaceItem4.Size = new Size(50, 569);
+            emptySpaceItem4.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             emptySpaceItem4.TextSize = new Size(0, 0);
             // 
             // layoutControlItem19
@@ -1445,7 +1535,7 @@
             layoutControlItem19.MaxSize = new Size(50, 0);
             layoutControlItem19.MinSize = new Size(50, 4);
             layoutControlItem19.Name = "layoutControlItem8";
-            layoutControlItem19.Size = new Size(50, 166);
+            layoutControlItem19.Size = new Size(50, 225);
             layoutControlItem19.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem19.TextSize = new Size(0, 0);
             layoutControlItem19.TextVisible = false;
@@ -1455,18 +1545,18 @@
             layoutControlItem15.Control = gcGuidness;
             layoutControlItem15.Location = new Point(50, 0);
             layoutControlItem15.Name = "layoutControlItem15";
-            layoutControlItem15.Size = new Size(558, 527);
+            layoutControlItem15.Size = new Size(600, 728);
             layoutControlItem15.TextSize = new Size(0, 0);
             layoutControlItem15.TextVisible = false;
             // 
             // layoutControlItem21
             // 
             layoutControlItem21.Control = btnNewChange;
-            layoutControlItem21.Location = new Point(50, 527);
-            layoutControlItem21.MaxSize = new Size(120, 66);
-            layoutControlItem21.MinSize = new Size(120, 66);
+            layoutControlItem21.Location = new Point(50, 728);
+            layoutControlItem21.MaxSize = new Size(116, 66);
+            layoutControlItem21.MinSize = new Size(116, 66);
             layoutControlItem21.Name = "layoutControlItem21";
-            layoutControlItem21.Size = new Size(120, 66);
+            layoutControlItem21.Size = new Size(116, 66);
             layoutControlItem21.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             layoutControlItem21.TextSize = new Size(0, 0);
             layoutControlItem21.TextVisible = false;
@@ -1474,10 +1564,18 @@
             // emptySpaceItem10
             // 
             emptySpaceItem10.AllowHotTrack = false;
-            emptySpaceItem10.Location = new Point(170, 527);
+            emptySpaceItem10.Location = new Point(166, 728);
             emptySpaceItem10.Name = "emptySpaceItem10";
-            emptySpaceItem10.Size = new Size(438, 66);
+            emptySpaceItem10.Size = new Size(484, 66);
             emptySpaceItem10.TextSize = new Size(0, 0);
+            // 
+            // cVINCode_guidness
+            // 
+            cVINCode_guidness.Caption = "(VIN) رقم الهيكل";
+            cVINCode_guidness.FieldName = "VINOfCar";
+            cVINCode_guidness.Name = "cVINCode_guidness";
+            cVINCode_guidness.Visible = true;
+            cVINCode_guidness.VisibleIndex = 4;
             // 
             // Customers_pg
             // 
@@ -1487,7 +1585,7 @@
             Margin = new Padding(3, 2, 3, 2);
             Name = "Customers_pg";
             RightToLeft = RightToLeft.Yes;
-            Size = new Size(628, 613);
+            Size = new Size(670, 814);
             ((System.ComponentModel.ISupportInitialize)gridControl1).EndInit();
             ((System.ComponentModel.ISupportInitialize)gridView1).EndInit();
             ((System.ComponentModel.ISupportInitialize)navigationFrame1).EndInit();
@@ -1506,6 +1604,8 @@
             ((System.ComponentModel.ISupportInitialize)txtBarcode.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtCurrentDistance.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)txtChangeIn.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtVINCode.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtNotions.Properties).EndInit();
             ((System.ComponentModel.ISupportInitialize)Root).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem1).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem2).EndInit();
@@ -1522,6 +1622,8 @@
             ((System.ComponentModel.ISupportInitialize)layoutControlItem18).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem20).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem22).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lblVINCode).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lblNotions).EndInit();
             EditCustomerPage.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)layoutControl2).EndInit();
             layoutControl2.ResumeLayout(false);
@@ -1545,6 +1647,7 @@
             ((System.ComponentModel.ISupportInitialize)layoutControlItem13).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem14).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem17).EndInit();
+            ((System.ComponentModel.ISupportInitialize)layoutControlItem23).EndInit();
             GuidnessPage.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)layoutControl3).EndInit();
             layoutControl3.ResumeLayout(false);
@@ -1677,5 +1780,12 @@
         private DevExpress.Utils.ToolTipController toolTipController1;
         private DevExpress.XtraGrid.Columns.GridColumn cNo;
         private DevExpress.XtraGrid.Columns.GridColumn cNo_Guidness;
+        private DevExpress.XtraEditors.TextEdit txtVINCode;
+        private DevExpress.XtraLayout.LayoutControlItem lblVINCode;
+        private DevExpress.XtraEditors.MemoEdit txtNotions;
+        private DevExpress.XtraLayout.LayoutControlItem lblNotions;
+        private DevExpress.XtraEditors.SimpleButton btnCarDetailPreview;
+        private DevExpress.XtraLayout.LayoutControlItem layoutControlItem23;
+        private DevExpress.XtraGrid.Columns.GridColumn cVINCode_guidness;
     }
 }

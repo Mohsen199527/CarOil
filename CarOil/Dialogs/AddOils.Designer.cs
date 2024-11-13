@@ -45,6 +45,8 @@
             emptySpaceItem5 = new DevExpress.XtraLayout.EmptySpaceItem();
             layoutControlItem5 = new DevExpress.XtraLayout.LayoutControlItem();
             emptySpaceItem1 = new DevExpress.XtraLayout.EmptySpaceItem();
+            txtBarcode = new DevExpress.XtraEditors.TextEdit();
+            lblBarcode = new DevExpress.XtraLayout.LayoutControlItem();
             ((System.ComponentModel.ISupportInitialize)layoutControl1).BeginInit();
             layoutControl1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)txtMaker.Properties).BeginInit();
@@ -61,6 +63,8 @@
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtBarcode.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)lblBarcode).BeginInit();
             SuspendLayout();
             // 
             // layoutControl1
@@ -70,13 +74,14 @@
             layoutControl1.Controls.Add(txtVelocity);
             layoutControl1.Controls.Add(txtChange);
             layoutControl1.Controls.Add(btnSave);
+            layoutControl1.Controls.Add(txtBarcode);
             layoutControl1.Dock = DockStyle.Fill;
             layoutControl1.Location = new Point(0, 0);
             layoutControl1.Margin = new Padding(0);
             layoutControl1.Name = "layoutControl1";
             layoutControl1.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl1.Root = layoutControlGroup2;
-            layoutControl1.Size = new Size(475, 389);
+            layoutControl1.Size = new Size(475, 432);
             layoutControl1.TabIndex = 3;
             layoutControl1.Text = "layoutControl1";
             // 
@@ -84,7 +89,7 @@
             // 
             btnCancel.Appearance.BackColor = Color.DarkOrange;
             btnCancel.Appearance.Options.UseBackColor = true;
-            btnCancel.Location = new Point(171, 283);
+            btnCancel.Location = new Point(171, 349);
             btnCancel.Margin = new Padding(0);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(105, 56);
@@ -125,7 +130,7 @@
             // 
             btnSave.Appearance.BackColor = Color.DarkOrange;
             btnSave.Appearance.Options.UseBackColor = true;
-            btnSave.Location = new Point(62, 283);
+            btnSave.Location = new Point(62, 349);
             btnSave.Margin = new Padding(0);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(97, 56);
@@ -137,9 +142,9 @@
             // 
             layoutControlGroup2.EnableIndentsWithoutBorders = DevExpress.Utils.DefaultBoolean.True;
             layoutControlGroup2.GroupBordersVisible = false;
-            layoutControlGroup2.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem1, layoutControlItem2, emptySpaceItem2, emptySpaceItem3, layoutControlItem3, emptySpaceItem4, layoutControlItem8, emptySpaceItem5, layoutControlItem5, emptySpaceItem1 });
+            layoutControlGroup2.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem1, layoutControlItem2, emptySpaceItem2, emptySpaceItem3, layoutControlItem3, emptySpaceItem4, layoutControlItem8, emptySpaceItem5, layoutControlItem5, emptySpaceItem1, lblBarcode });
             layoutControlGroup2.Name = "Root";
-            layoutControlGroup2.Size = new Size(475, 389);
+            layoutControlGroup2.Size = new Size(475, 432);
             layoutControlGroup2.TextVisible = false;
             // 
             // layoutControlItem1
@@ -154,7 +159,7 @@
             // layoutControlItem2
             // 
             layoutControlItem2.Control = btnSave;
-            layoutControlItem2.Location = new Point(50, 271);
+            layoutControlItem2.Location = new Point(50, 337);
             layoutControlItem2.MaxSize = new Size(101, 60);
             layoutControlItem2.MinSize = new Size(101, 60);
             layoutControlItem2.Name = "layoutControlItem4";
@@ -177,10 +182,10 @@
             // emptySpaceItem3
             // 
             emptySpaceItem3.AllowHotTrack = false;
-            emptySpaceItem3.Location = new Point(50, 331);
+            emptySpaceItem3.Location = new Point(50, 397);
             emptySpaceItem3.MinSize = new Size(22, 3);
             emptySpaceItem3.Name = "emptySpaceItem4";
-            emptySpaceItem3.Size = new Size(405, 38);
+            emptySpaceItem3.Size = new Size(405, 15);
             emptySpaceItem3.SizeConstraintsType = DevExpress.XtraLayout.SizeConstraintsType.Custom;
             emptySpaceItem3.TextSize = new Size(0, 0);
             // 
@@ -196,7 +201,7 @@
             // emptySpaceItem4
             // 
             emptySpaceItem4.AllowHotTrack = false;
-            emptySpaceItem4.Location = new Point(268, 271);
+            emptySpaceItem4.Location = new Point(268, 337);
             emptySpaceItem4.MinSize = new Size(43, 8);
             emptySpaceItem4.Name = "emptySpaceItem3";
             emptySpaceItem4.Size = new Size(187, 60);
@@ -215,7 +220,7 @@
             // emptySpaceItem5
             // 
             emptySpaceItem5.AllowHotTrack = false;
-            emptySpaceItem5.Location = new Point(151, 271);
+            emptySpaceItem5.Location = new Point(151, 337);
             emptySpaceItem5.MaxSize = new Size(8, 0);
             emptySpaceItem5.MinSize = new Size(8, 9);
             emptySpaceItem5.Name = "emptySpaceItem5";
@@ -226,7 +231,7 @@
             // layoutControlItem5
             // 
             layoutControlItem5.Control = btnCancel;
-            layoutControlItem5.Location = new Point(159, 271);
+            layoutControlItem5.Location = new Point(159, 337);
             layoutControlItem5.MaxSize = new Size(0, 60);
             layoutControlItem5.MinSize = new Size(83, 60);
             layoutControlItem5.Name = "layoutControlItem5";
@@ -240,8 +245,25 @@
             emptySpaceItem1.AllowHotTrack = false;
             emptySpaceItem1.Location = new Point(0, 0);
             emptySpaceItem1.Name = "emptySpaceItem2";
-            emptySpaceItem1.Size = new Size(50, 369);
+            emptySpaceItem1.Size = new Size(50, 412);
             emptySpaceItem1.TextSize = new Size(0, 0);
+            // 
+            // txtBarcode
+            // 
+            txtBarcode.Location = new Point(62, 283);
+            txtBarcode.Name = "txtBarcode";
+            txtBarcode.Size = new Size(280, 62);
+            txtBarcode.StyleController = layoutControl1;
+            txtBarcode.TabIndex = 6;
+            // 
+            // lblBarcode
+            // 
+            lblBarcode.Control = txtBarcode;
+            lblBarcode.Location = new Point(50, 271);
+            lblBarcode.Name = "lblBarcode";
+            lblBarcode.Size = new Size(405, 66);
+            lblBarcode.Text = "باركود";
+            lblBarcode.TextSize = new Size(109, 32);
             // 
             // AddOils
             // 
@@ -250,7 +272,7 @@
             Controls.Add(layoutControl1);
             Name = "AddOils";
             RightToLeft = RightToLeft.Yes;
-            Size = new Size(475, 389);
+            Size = new Size(475, 432);
             ((System.ComponentModel.ISupportInitialize)layoutControl1).EndInit();
             layoutControl1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)txtMaker.Properties).EndInit();
@@ -267,6 +289,8 @@
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem5).EndInit();
             ((System.ComponentModel.ISupportInitialize)layoutControlItem5).EndInit();
             ((System.ComponentModel.ISupportInitialize)emptySpaceItem1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtBarcode.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)lblBarcode).EndInit();
             ResumeLayout(false);
         }
 
@@ -289,5 +313,7 @@
         private DevExpress.XtraEditors.SimpleButton btnCancel;
         private DevExpress.XtraLayout.EmptySpaceItem emptySpaceItem5;
         private DevExpress.XtraLayout.LayoutControlItem layoutControlItem5;
+        private DevExpress.XtraEditors.TextEdit txtBarcode;
+        private DevExpress.XtraLayout.LayoutControlItem lblBarcode;
     }
 }
